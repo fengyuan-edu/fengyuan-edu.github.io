@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手势遥控器 · 手形判定演示</title>
+<style>
+  :root{
+    --bg:#F6F4EE; --card:#FFFFFF; --ink:#172725; --ink2:#4E5F5A;
+    --teal:#2E8B7F; --teal-soft:#DCEDE8; --teal-deep:#1F6359;
+    --orange:#D9822B; --orange-soft:#FBEAD7;
+    --gray:#8A9994; --line:#DCD8CC;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;
+    display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:18px 32px 12px; flex:0 0 auto;
+  }
+  header h1{font-size:22px; letter-spacing:.5px}
+  header h1 span{color:var(--teal)}
+  header .meta{font-size:13px; color:var(--gray)}
+
+  /* ---------- 主体 ---------- */
+  main{
+    flex:1 1 auto; display:grid; grid-template-columns:1.08fr 1fr;
+    gap:18px; padding:0 32px; min-height:0;
+  }
+  .card{background:var(--card); border-radius:20px; border:1px solid var(--line);
+        position:relative; overflow:hidden}
+
+  /* 左：手部骨架 */
+  #stage{display:flex; align-items:center; justify-content:center;
+         background-image:radial-gradient(var(--line) 1px, transparent 1px);
+         background-size:26px 26px; background-position:center}
+  #stage svg{width:100%; height:100%; max-height:100%}
+  .badge{position:absolute; top:16px; left:18px; font-size:12.5px; color:var(--gray);
+         background:rgba(255,255,255,.9); padding:5px 12px; border-radius:20px;
+         border:1px solid var(--line)}
+  .cam-btn{position:absolute; top:14px; right:16px; font-size:12.5px; cursor:pointer;
+           background:#fff; border:1px solid var(--line); color:var(--ink2);
+           padding:6px 14px; border-radius:20px; font-family:inherit}
+  .cam-btn:hover{border-color:var(--teal); color:var(--teal)}
+  #cam{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+       display:none; transform:scaleX(-1)}
+
+  /* 右：判定 */
+  #panel{display:flex; flex-direction:column; padding:22px 26px 18px}
+  .verdict{display:flex; align-items:center; gap:20px}
+  .verdict .icon{font-size:64px; line-height:1; width:88px; text-align:center}
+  .verdict .txt .label{font-size:12.5px; color:var(--gray); letter-spacing:1px}
+  .verdict .txt .big{font-size:44px; font-weight:700; letter-spacing:2px; margin-top:2px}
+  .verdict .txt .big.ok{color:var(--teal)}
+  .verdict .txt .big.bad{color:var(--orange)}
+  .tag{display:inline-block; margin-top:6px; font-size:12.5px; padding:3px 12px;
+       border-radius:20px; font-weight:600}
+  .tag.ok{background:var(--teal-soft); color:var(--teal-deep)}
+  .tag.bad{background:var(--orange-soft); color:#8A4E12}
+
+  .divider{height:1px; background:var(--line); margin:18px 0 14px}
+  .sect{font-size:12.5px; color:var(--gray); margin-bottom:10px; letter-spacing:.5px}
+
+  .fingers{display:flex; flex-direction:column; gap:7px}
+  .frow{display:flex; align-items:center; gap:10px; font-size:14px}
+  .frow .nm{width:44px; color:var(--ink2)}
+  .frow .bar{flex:1; height:9px; border-radius:5px; background:#EFEDE4; overflow:hidden}
+  .frow .bar i{display:block; height:100%; width:0; background:var(--gray);
+               border-radius:5px}
+  .frow.on .bar i{background:var(--teal)}
+  .frow .st{width:34px; text-align:right; font-size:12.5px; color:var(--gray)}
+  .frow.on .st{color:var(--teal); font-weight:600}
+
+  .count{margin-top:14px; font-size:13.5px; color:var(--ink2)}
+  .count b{font-size:22px; color:var(--teal); margin:0 4px}
+
+  .rules{margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .rrow{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--gray);
+        background:#FBFAF5; border:1px solid var(--line); border-radius:10px; padding:7px 12px;
+        transition:.2s}
+  .rrow b{color:var(--ink2); font-weight:600}
+  .rrow em{font-style:normal; font-size:11.5px; color:var(--gray); margin-left:auto}
+  .rrow.hit{border-color:var(--teal); background:var(--teal-soft); color:var(--teal-deep)}
+  .rrow.hit b{color:var(--teal-deep)}
+
+  .why{margin-top:auto; background:#FBFAF5; border:1px dashed var(--line);
+       border-radius:12px; padding:12px 14px; font-size:13px; color:var(--ink2);
+       line-height:1.65; min-height:76px}
+  .why b{color:var(--orange)}
+
+  /* ---------- 底部控制 ---------- */
+  footer{flex:0 0 auto; padding:14px 32px 18px}
+  .bar-wrap{display:flex; align-items:center; gap:26px; flex-wrap:wrap}
+  .scenes{display:flex; gap:10px}
+  .scene{
+    display:flex; flex-direction:column; gap:2px; align-items:flex-start;
+    background:#fff; border:1.5px solid var(--line); border-radius:14px;
+    padding:9px 16px; cursor:pointer; font-family:inherit; text-align:left;
+    transition:.18s; min-width:150px;
+  }
+  .scene:hover{border-color:var(--teal)}
+  .scene.on{border-color:var(--teal); background:var(--teal-soft)}
+  .scene b{font-size:14px; color:var(--ink); font-weight:600}
+  .scene span{font-size:11.5px; color:var(--gray)}
+  .scene.on b{color:var(--teal-deep)}
+
+  .thr{display:flex; align-items:center; gap:14px; flex:1; min-width:260px}
+  .thr label{font-size:13px; color:var(--ink2); white-space:nowrap}
+  input[type=range]{flex:1; accent-color:var(--teal); height:4px; cursor:pointer}
+  .thr .val{font-family:ui-monospace,Consolas,monospace; font-size:14px;
+            color:var(--teal-deep); font-weight:600; width:58px; text-align:right}
+
+  .strip{display:flex; gap:10px; margin-top:12px}
+  .chip{flex:1; display:flex; align-items:center; gap:8px; font-size:12.5px;
+        background:#fff; border:1px solid var(--line); border-radius:10px;
+        padding:7px 12px; color:var(--ink2)}
+  .chip em{font-style:normal; font-weight:700}
+  .chip.ok em{color:var(--teal)}
+  .chip.bad em{color:var(--orange)}
+  .chip .dot{width:7px; height:7px; border-radius:50%; background:var(--gray)}
+  .chip.ok .dot{background:var(--teal)}
+  .chip.bad .dot{background:var(--orange)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>手势遥控器 · <span>手形判定演示</span></h1>
+  <div class="meta">《手势遥控器》第 1 课时 配套演示　｜　同一套判定逻辑，换手 / 换距离还认得出吗</div>
+</header>
+
+<main>
+  <section class="card" id="stage">
+    <div class="badge" id="modeTip">演示模式 · 手形由下方按钮驱动</div>
+    <button class="cam-btn" id="camBtn">试一下真摄像头</button>
+    <video id="cam" playsinline muted></video>
+    <svg id="skel" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet"></svg>
+  </section>
+
+  <section class="card" id="panel">
+    <div class="verdict">
+      <div class="icon" id="vIcon">✌️</div>
+      <div class="txt">
+        <div class="label">判定结果</div>
+        <div class="big ok" id="vName">剪刀</div>
+        <span class="tag ok" id="vTag">认出来了</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sect">逐根数「伸直了吗」</div>
+    <div class="fingers" id="fingers"></div>
+
+    <div class="count">伸直 <b id="nExt">2</b> 根　→　规则只认 0 根（石头）/ 2 根（剪刀）/ 5 根（布），其余一律「不认识」</div>
+
+    <div class="rules" id="rules">
+      <div class="rrow" data-k="rock"><span>0 根</span><b>✊ 石头</b></div>
+      <div class="rrow" data-k="scissors"><span>恰好 2 根</span><b>✌️ 剪刀</b><em>多数一根就算不认识</em></div>
+      <div class="rrow" data-k="paper"><span>5 根</span><b>✋ 布</b></div>
+      <div class="rrow" data-k="unknown"><span>其余</span><b>🤚 不认识</b></div>
+    </div>
+
+    <div class="why" id="why"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="bar-wrap">
+    <div class="scenes" id="scenes"></div>
+    <div class="thr">
+      <label>伸直判定阈值</label>
+      <input type="range" id="thr" min="0" max="0.06" step="0.002" value="0.02">
+      <span class="val" id="thrVal">0.020</span>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+</footer>
+
+<script>
+/* =========================================================
+   判定逻辑 —— 与 p2_gesture.py 完全一致
+   margin：指尖要比第一关节高出多少，才算「伸直」
+   ========================================================= */
+const FINGERS = {
+  thumb:  {ids:[1,2,3,4],   name:'拇指'},
+  index:  {ids:[5,6,7,8],   name:'食指'},
+  middle: {ids:[9,10,11,12],name:'中指'},
+  ring:   {ids:[13,14,15,16],name:'无名指'},
+  pinky:  {ids:[17,18,19,20],name:'小指'},
+};
+const ORDER = ['thumb','index','middle','ring','pinky'];
+const NAMES = {rock:'石头', scissors:'剪刀', paper:'布', unknown:'不认识'};
+const ICONS = {rock:'✊', scissors:'✌️', paper:'✋', unknown:'✋'}; // 不认识时先给个手
+ICONS.unknown = '🤚';
+
+function isExtended(p, f, margin){
+  const [mcp,pip,dip,tip] = FINGERS[f].ids;
+  if (f === 'thumb'){
+    const [tx,ty] = p[tip], [ix,iy] = p[5], [bx,by] = p[2];
+    const dTip  = Math.hypot(tx-ix, ty-iy);
+    const dBase = Math.hypot(bx-ix, by-iy);
+    return dTip > 1.3 * dBase;          // 拇指方向斜，用比例判据
+  }
+  return p[tip][1] < p[pip][1] - margin;  // y 向下，所以「更小」＝更远＝伸直
+}
+
+function classify(p, margin){
+  const ext = {};
+  let n = 0;
+  for (const f of ORDER){ ext[f] = isExtended(p, f, margin); if (ext[f]) n++; }
+  let key = 'unknown';
+  if (n === 0) key = 'rock';
+  else if (n === 2) key = (ext.index && ext.middle) ? 'scissors' : 'unknown';
+  else if (n === 5) key = 'paper';
+  return {key, n, ext};
+}
+
+/* =========================================================
+   手部关键点：按「哪几根手指伸直」生成 21 点（移植自 p2_gesture.py）
+   ========================================================= */
+function hand(extended){
+  const S = new Set(extended);
+  const pts = new Array(21);
+  pts[0] = [0.500, 0.845];                       // 0 腕
+
+  // 拇指 1-4（伸直时往左侧平伸出去；蜷起时贴回掌边）
+  pts[1] = [0.442, 0.738];
+  if (S.has('thumb')){
+    pts[2] = [0.385, 0.722]; pts[3] = [0.325, 0.711]; pts[4] = [0.265, 0.700];
+  } else {
+    pts[2] = [0.425, 0.720]; pts[3] = [0.438, 0.700]; pts[4] = [0.445, 0.685];
+  }
+
+  // 四指：指根沿一小段弧排开，长度依次递减
+  const geo = {
+    index:  {x:0.400, mcp:0.615, len:0.205},
+    middle: {x:0.462, mcp:0.595, len:0.230},
+    ring:   {x:0.524, mcp:0.608, len:0.195},
+    pinky:  {x:0.578, mcp:0.640, len:0.155},
+  };
+  let b = 5;
+  for (const f of ['index','middle','ring','pinky']){
+    const g = geo[f];
+    pts[b] = [g.x, g.mcp];
+    if (S.has(f)){                                // 伸直：一路向上
+      pts[b+1] = [g.x + 0.003, g.mcp - g.len*0.38];
+      pts[b+2] = [g.x + 0.006, g.mcp - g.len*0.72];
+      pts[b+3] = [g.x + 0.009, g.mcp - g.len];
+    } else {                                      // 蜷起：抬起一节后折回
+      pts[b+1] = [g.x + 0.012, g.mcp - g.len*0.40];
+      pts[b+2] = [g.x + 0.019, g.mcp - g.len*0.12];
+      pts[b+3] = [g.x + 0.022, g.mcp + 0.012];
+    }
+    b += 4;
+  }
+  return pts;
+}
+
+/* 三个场景：都用「剪刀」这个手势，变的是手和距离 */
+const SCENES = [
+  { id:'A', title:'同一只手', sub:'标准手形，关键点清晰',
+    pts: hand(['index','middle']) },
+  { id:'B', title:'换一个人', sub:'他的无名指伸不直，被多判一根',
+    pts: hand(['index','middle','ring']) },
+  { id:'C', title:'离镜头太远', sub:'关键点被压扁，伸直幅度只剩 1/8',
+    pts: hand(['index','middle']).map(([x,y]) => [x*0.13+0.45, y*0.13+0.54]) },
+];
+const EXPECT = 'scissors';   // 学生想做的手势，三组都是剪刀
+
+/* =========================================================
+   画骨架
+   ========================================================= */
+const EDGES = [
+  [0,1],[1,2],[2,3],[3,4],           // 拇指
+  [0,5],[5,6],[6,7],[7,8],           // 食指
+  [5,9],[9,10],[10,11],[11,12],      // 中指
+  [9,13],[13,14],[14,15],[15,16],    // 无名指
+  [13,17],[17,18],[18,19],[19,20],   // 小指
+  [0,17],[5,9],[9,13],[13,17],       // 手掌横连
+];
+const svg = document.getElementById('skel');
+const NS = 'http://www.w3.org/2000/svg';
+const PAD = 12, SPAN = 96;           // viewBox 120，四周留 12
+
+const gEdges = document.createElementNS(NS, 'g');
+const gDots  = document.createElementNS(NS, 'g');
+const palmPoly = document.createElementNS(NS, 'polygon');
+palmPoly.setAttribute('fill', '#ECF3F0');
+palmPoly.setAttribute('stroke', 'none');
+svg.append(palmPoly, gEdges, gDots);
+const edgeEls = EDGES.map(() => {
+  const l = document.createElementNS(NS, 'line');
+  l.setAttribute('stroke-linecap','round');
+  gEdges.appendChild(l); return l;
+});
+const dotEls = Array.from({length:21}, () => {
+  const c = document.createElementNS(NS, 'circle');
+  gDots.appendChild(c); return c;
+});
+
+const FINGER_OF = {};               // 关键点 → 属于哪根手指
+ORDER.forEach(f => FINGERS[f].ids.forEach(i => FINGER_OF[i] = f));
+FINGER_OF[0] = 'palm';
+const PALM_EDGES = new Set(['0-5','0-17','5-9','9-13','13-17']);
+
+/* 按「标准手形」的包围盒等比放大，让手占满画面；
+   远距离场景因为坐标被压扁，自然就画得小 —— 一眼能看出「手变远了」 */
+const bb = (() => {
+  const pts = SCENES[0].pts;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  return { cx:(Math.min(...xs)+Math.max(...xs))/2, cy:(Math.min(...ys)+Math.max(...ys))/2,
+           s: 184 };
+})();
+
+function project([x,y]) {
+  return [(x-bb.cx)*bb.s + 60, (y-bb.cy)*bb.s + 60];
+}
+
+function paint(p, ext){
+  palmPoly.setAttribute('points',
+    [0,5,9,13,17].map(i => project(p[i]).join(',')).join(' '));
+  EDGES.forEach(([a,b], k) => {
+    const [x1,y1] = project(p[a]), [x2,y2] = project(p[b]);
+    const l = edgeEls[k];
+    l.setAttribute('x1',x1); l.setAttribute('y1',y1);
+    l.setAttribute('x2',x2); l.setAttribute('y2',y2);
+    const isPalm = PALM_EDGES.has(a + '-' + b);
+    const f = FINGER_OF[a] === 'palm' ? FINGER_OF[b] : FINGER_OF[a];
+    const on = isPalm ? false : !!ext[f];
+    l.setAttribute('stroke', isPalm ? '#CFD9D5' : (on ? '#2E8B7F' : '#B7C4BF'));
+    l.setAttribute('stroke-width', on ? 3.0 : (isPalm ? 2.4 : 2.2));
+  });
+  p.forEach((pt, i) => {
+    const [x,y] = project(pt);
+    const c = dotEls[i];
+    c.setAttribute('cx',x); c.setAttribute('cy',y);
+    const f = FINGER_OF[i];
+    const on = f === 'palm' ? true : !!ext[f];
+    const isTip = (i === 4 || i === 8 || i === 12 || i === 16 || i === 20);
+    c.setAttribute('r', isTip ? 2.6 : (i % 4 === 0 ? 2.0 : 1.6));
+    c.setAttribute('fill', on ? '#2E8B7F' : '#B7C4BF');
+  });
+}
+
+/* =========================================================
+   状态 + 渲染
+   ========================================================= */
+const state = { idx:0, margin:0.02, cur:SCENES[0].pts.map(v=>v.slice()), target:SCENES[0].pts };
+
+const elFingers = document.getElementById('fingers');
+ORDER.forEach(f => {
+  const row = document.createElement('div');
+  row.className = 'frow'; row.dataset.f = f;
+  row.innerHTML = `<span class="nm">${FINGERS[f].name}</span>
+                   <span class="bar"><i></i></span>
+                   <span class="st">弯曲</span>`;
+  elFingers.appendChild(row);
+});
+
+const elScenes = document.getElementById('scenes');
+SCENES.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'scene' + (i===0 ? ' on' : '');
+  b.innerHTML = `<b>${i+1}　${s.title}</b><span>${s.sub}</span>`;
+  b.onclick = () => setScene(i);
+  elScenes.appendChild(b);
+});
+
+const elStrip = document.getElementById('strip');
+SCENES.forEach(s => {
+  const d = document.createElement('div');
+  d.className = 'chip'; d.dataset.id = s.id;
+  d.innerHTML = `<span class="dot"></span>${s.title}：<em>—</em>`;
+  elStrip.appendChild(d);
+});
+
+function setScene(i){
+  state.idx = i;
+  state.target = SCENES[i].pts;
+  [...elScenes.children].forEach((b,k) => b.classList.toggle('on', k===i));
+}
+
+document.getElementById('thr').addEventListener('input', e => {
+  state.margin = parseFloat(e.target.value);
+  document.getElementById('thrVal').textContent = state.margin.toFixed(3);
+});
+
+addEventListener('keydown', e => {
+  if (e.key === '1') setScene(0);
+  if (e.key === '2') setScene(1);
+  if (e.key === '3') setScene(2);
+});
+
+function whyText(key, n, scene, p){
+  if (key === EXPECT){ 
+    if (scene.id === 'A') return '手形标准，21 个关键点落在该在的位置，伸直幅度远大于阈值 <b>' +
+      state.margin.toFixed(3) + '</b>，判为剪刀。';
+    return '这一组也判对了。';
+  }
+  if (scene.id === 'B') return `换的这只手，无名指被他<b>多判了一根伸直</b> → 数到 ${n} 根。` +
+    `规则只认 0 / 2 / 5 根，${n} 根落进了「不认识」。<br>模型没变、代码没改，变的是他的手。`;
+  if (scene.id === 'C'){
+    const amp = Math.abs(p[12][1] - p[10][1]).toFixed(3);
+    return `手离镜头太远，关键点被压扁：中指指尖只比第一关节高 <b>${amp}</b>，` +
+      `低于阈值 <b>${state.margin.toFixed(3)}</b> → 一根都没判成伸直 → 落成石头。<br>` +
+      `把下面滑块拖到 ${amp} 以下，它会「突然又认出来了」。`;
+  }
+  return `数到 ${n} 根，规则里没有这一档。`;
+}
+
+function render(){
+  const scene = SCENES[state.idx];
+  const p = state.cur;
+  const {key, n, ext} = classify(p, state.margin);
+
+  paint(p, ext);
+
+  const ok = key === EXPECT;
+  document.getElementById('vIcon').textContent = ICONS[key];
+  const vn = document.getElementById('vName');
+  vn.textContent = NAMES[key];
+  vn.className = 'big ' + (ok ? 'ok' : 'bad');
+  const tag = document.getElementById('vTag');
+  tag.textContent = ok ? '认出来了' : '掉了';
+  tag.className = 'tag ' + (ok ? 'ok' : 'bad');
+
+  document.getElementById('nExt').textContent = n;
+
+  [...elFingers.children].forEach(row => {
+    const f = row.dataset.f;
+    const on = ext[f];
+    row.classList.toggle('on', on);
+    row.querySelector('.bar i').style.width = on ? '100%' : '0%';
+    row.querySelector('.st').textContent = on ? '伸直' : '弯曲';
+  });
+  document.querySelectorAll('#rules .rrow').forEach(r =>
+    r.classList.toggle('hit', r.dataset.k === key));
+
+  document.getElementById('why').innerHTML = whyText(key, n, scene, p);
+
+  [...elStrip.children].forEach(chip => {
+    const s = SCENES.find(x => x.id === chip.dataset.id);
+    const r = classify(s.pts, state.margin);
+    const good = r.key === EXPECT;
+    chip.className = 'chip ' + (good ? 'ok' : 'bad');
+    chip.querySelector('em').textContent = NAMES[r.key] + `（${r.n} 根）`;
+  });
+}
+
+/* 关键点平滑过渡，录屏时手会「动」而不是瞬移 */
+function tick(){
+  const t = state.target;
+  for (let i=0;i<21;i++){
+    state.cur[i][0] += (t[i][0] - state.cur[i][0]) * 0.18;
+    state.cur[i][1] += (t[i][1] - state.cur[i][1]) * 0.18;
+  }
+  render();
+  requestAnimationFrame(tick);
+}
+tick();
+
+/* 用 #b / #c 可以直接打开对应场景（录屏分段时说一句「看第二组」就跳过去） */
+if (location.hash === '#b'){ setScene(1); state.cur = SCENES[1].pts.map(v => v.slice()); }
+if (location.hash === '#c'){ setScene(2); state.cur = SCENES[2].pts.map(v => v.slice()); }
+
+/* =========================================================
+   可选：真摄像头（需要联网加载 MediaPipe，连不上就继续用演示模式）
+   ========================================================= */
+document.getElementById('camBtn').onclick = async function(){
+  const btn = this, video = document.getElementById('cam'), tip = document.getElementById('modeTip');
+  btn.disabled = true; btn.textContent = '正在准备摄像头…';
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({video:{width:640,height:480}});
+    video.srcObject = stream; video.style.display = 'block';
+    video.onloadedmetadata = async () => {
+      await video.play();
+      tip.textContent = '实时模式 · 画面已镜像，抬手试试';
+      btn.textContent = '回到演示模式';
+      btn.disabled = false;
+      startRealtime(video, tip);
+    };
+  }catch(err){
+    btn.disabled = false;
+    btn.textContent = '试一下真摄像头';
+    tip.textContent = '拿不到摄像头权限 —— 用演示模式就行，判定逻辑是同一份';
+  }
+};
+
+function startRealtime(video, tip){
+  const CDN = [
+    'https://cdn.staticfile.org/@mediapipe/hands/0.4.1675469240/',
+    'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/',
+    'https://unpkg.com/@mediapipe/hands@0.4.1675469240/',
+  ];
+  let tried = 0;
+  const load = () => {
+    if (tried >= CDN.length){ tip.textContent = '连不上模型 —— 回到演示模式，判定逻辑完全一样'; return; }
+    const base = CDN[tried++];
+    const s = document.createElement('script');
+    s.src = base + 'hands.js';
+    s.onload = () => initHands(base);
+    s.onerror = load;
+    document.head.appendChild(s);
+  };
+  load();
+
+  function initHands(base){
+    try{
+      const hands = new Hands({locateFile: f => base + f});
+      hands.setOptions({maxNumHands:1, modelComplexity:0,
+                        minDetectionConfidence:0.6, minTrackingConfidence:0.6});
+      hands.onResults(res => {
+        if (!res.multiHandLandmarks || !res.multiHandLandmarks.length) return;
+        // 画面镜像了，x 要翻回来
+        const p = res.multiHandLandmarks[0].map(pt => [1 - pt.x, pt.y]);
+        state.cur = p.map(v => v.slice());
+        state.target = p;
+      });
+      const loop = async () => {
+        await hands.send({image: video});
+        requestAnimationFrame(loop);
+      };
+      loop();
+      tip.textContent = '实时模式 · 画面已镜像，抬手试试';
+    }catch(e){
+      tip.textContent = '模型加载失败 —— 用演示模式就行';
+    }
+  }
+}
+</script>
+</body>
+</html>

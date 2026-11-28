@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冯媛 · 教研作品集｜AI 与编程课程设计（三节课 + 一份测评）</title>
+<style>
+  :root{
+    --paper:#FAF8F5;
+    --card:#FFFFFF;
+    --ink:#1F1D1A;
+    --ink-2:#4A4640;
+    --muted:#7A756C;
+    --line:#E2DCD3;
+    --line-2:#CFC7BB;
+    --accent:#6B5B95;
+    --accent-soft:#F0EBF7;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:15px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px 90px;}
+
+  .hd{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:34px 0 18px;border-bottom:1px solid var(--ink);
+  }
+  .hd .name{font-size:15px;font-weight:700;letter-spacing:.34em;}
+  .hd .role{font-size:12.5px;color:var(--muted);letter-spacing:.04em;margin-top:2px;}
+  .hd .contact{font-size:12px;color:var(--muted);text-align:right;line-height:1.9;}
+  .hd .contact b{color:var(--ink-2);font-weight:500;}
+
+  .intro{padding:52px 0 0;}
+  .kicker{font-size:11.5px;letter-spacing:.22em;color:var(--accent);font-weight:600;}
+  h1{
+    font-size:42px;line-height:1.3;font-weight:800;letter-spacing:-.01em;
+    margin:12px 0 6px;
+  }
+  .sub{font-size:15px;color:var(--ink-2);letter-spacing:.02em;margin:0 0 22px;}
+  .lede{font-size:14.5px;color:var(--ink-2);max-width:640px;margin:0 0 30px;}
+  .me{display:grid;grid-template-columns:1.02fr .98fr;border:1px solid var(--line);
+    background:#FCFBF7;margin:24px 0 22px;}
+  .me > div{padding:20px 24px 18px;}
+  .me-l{border-right:1px solid var(--line);display:flex;flex-direction:column;}
+  .me .k{font-size:10.5px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin:0 0 9px;}
+  .me p{font-size:13px;line-height:1.9;margin:0 0 7px;color:var(--ink-2);}
+  .me p:last-child{margin-bottom:0;}
+  .me .path{margin:0;padding:0;list-style:none;}
+  .me .path li{font-size:12.5px;line-height:1.8;color:var(--ink-2);padding:0 0 9px 0;margin:0 0 9px;border-bottom:1px solid var(--line);}
+  .me .path li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0;}
+  .me .path b{display:inline-block;min-width:58px;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;}
+  .me .me-tip{font-size:12px;color:var(--muted);margin:11px 0 0;line-height:1.8;}
+  .me-dl{margin-top:auto;padding-top:15px;}
+  .me-dl a{font-size:12.5px;padding:7px 13px;}
+  @media (max-width:760px){
+    .me{grid-template-columns:1fr;}
+    .me-l{border-right:0;border-bottom:1px solid var(--line);}
+  }
+
+  .lede p{margin:0 0 10px;}
+
+  .facts{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin:0 0 8px;
+  }
+  .facts div{padding:15px 14px 16px 0;border-right:1px solid var(--line);}
+  .facts div:not(:first-child){padding-left:14px;}
+  .facts div:last-child{border-right:0;}
+  .facts dt{font-size:11px;color:var(--muted);letter-spacing:.14em;}
+  .facts dd{margin:5px 0 0;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.12;font-variant-numeric:tabular-nums;}
+  .facts dd em{font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--ink-2);margin-left:3px;}
+  .facts .fd-note{display:block;margin-top:6px;font-size:10.5px;font-weight:400;line-height:1.55;color:var(--muted);letter-spacing:.01em;}
+
+  /* 能力矩阵：默认折叠，横看是能力，竖看是案例 */
+  .mx{margin:36px 0 0;}
+  .mx-hd{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:9px;list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none;}
+  .mx-hd::-webkit-details-marker{display:none;}
+  .mx-hd::marker{content:'';}
+  .mx-hd b{font-size:13px;letter-spacing:.06em;font-weight:700;}
+  .mx-hd span{font-size:11.5px;color:var(--muted);margin-left:auto;}
+  .mx-hd:hover b{color:var(--accent);}
+  .mx-arrow{width:7px;height:7px;margin-left:10px;border-right:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transform:rotate(45deg) translateY(-1px);transition:transform .18s ease;}
+  .mx[open] .mx-arrow{transform:rotate(-135deg) translateY(-1px);}
+  .mx-close{display:none;}
+  .mx[open] .mx-open{display:none;}
+  .mx[open] .mx-close{display:inline;}
+  .mx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .mx table{width:100%;border-collapse:collapse;margin:0;font-size:11.5px;min-width:820px;table-layout:fixed;}
+  .mx th:first-child{width:13.5%;}
+  .mx th,.mx td{border:0;border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.62;}
+  .mx thead th{background:none;font-size:11px;color:var(--ink);font-weight:700;padding-top:12px;padding-bottom:9px;white-space:nowrap;}
+  .mx thead th i{display:block;font-style:normal;font-weight:400;font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:0;}
+  .mx thead th:first-child{color:var(--muted);font-weight:600;}
+  .mx tbody th{font-weight:700;color:var(--accent);white-space:nowrap;font-size:11.5px;letter-spacing:.04em;}
+  .mx tbody th a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(107,91,149,.32);}
+  .mx tbody th a:hover{border-bottom-color:var(--accent);}
+  .mx td{color:var(--ink-2);}
+  .mx td a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(107,91,149,.32);}
+  .mx td a:hover{border-bottom-color:var(--accent);}
+  .mx thead th a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-2);}
+  .mx thead th a:hover{border-bottom-color:var(--ink);}
+  .mx code{font-family:'SFMono-Regular',Consolas,monospace;font-size:10.5px;background:#F4F1EB;padding:1px 4px;border-radius:2px;color:var(--ink-2);}
+  .mx .na{color:#C0B9AC;}
+  .mx-tip{display:none;font-size:11px;color:var(--muted);margin:9px 0 0;letter-spacing:.02em;}
+  @media (max-width:840px){.mx-tip{display:block;}}
+
+  /* 三份底稿：Prompt / 误判 / 卡点 */
+  .pm .it{border-top:1px solid var(--line);padding:18px 0 20px;}
+  .pm .it:first-child{border-top:2px solid var(--ink);padding-top:16px;}
+  .pm .no{font-size:10.5px;letter-spacing:.16em;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;}
+  .pm h3{font-size:15px;font-weight:700;margin:5px 0 6px;line-height:1.5;}
+  .pm .sc{font-size:12.5px;color:var(--muted);margin:0 0 11px;}
+  .pm pre{
+    background:#FCFBF8;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:3px;padding:14px 16px;margin:0 0 11px;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;line-height:1.95;color:var(--ink-2);white-space:pre-wrap;
+  }
+  .pm .why{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.85;}
+  .pm .why b{color:var(--ink);font-weight:700;}
+
+  .bcl{border:1px solid var(--line);background:#fff;border-radius:4px;padding:17px 19px;margin:0 0 14px;}
+  .bcl .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .bcl .h b{font-size:14px;}
+  .bcl .bad{font-size:10px;letter-spacing:.1em;color:#fff;background:#A24B36;padding:1px 7px;border-radius:2px;font-weight:600;}
+  .bcl .ok{font-size:10px;letter-spacing:.1em;color:#fff;background:#3F6B52;padding:1px 7px;border-radius:2px;font-weight:600;}
+  .bcl dl{display:grid;grid-template-columns:74px 1fr;gap:7px 14px;margin:13px 0 0;font-size:12.5px;}
+  .bcl dt{color:var(--muted);letter-spacing:.02em;}
+  .bcl dd{margin:0;color:var(--ink-2);line-height:1.8;}
+  .bcl code{font-family:'SFMono-Regular',Consolas,monospace;font-size:11px;background:#F4F1EB;padding:1px 4px;border-radius:2px;}
+  @media(max-width:640px){.bcl dl{grid-template-columns:1fr;gap:0;}.bcl dt{margin-top:8px;}}
+
+  .course{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-top:78px;}
+  .course .tag{font-size:11px;letter-spacing:.18em;color:#fff;background:var(--ink);padding:3px 9px;border-radius:2px;}
+  .course h2{font-size:27px;font-weight:800;margin:0;letter-spacing:-.01em;}
+  .course .cm{font-size:12.5px;color:var(--muted);}
+  .course + section{padding-top:26px;}
+
+  /* 四个案例：一句定位，点了进正文 */
+  .cases{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);}
+  .cases a{display:block;padding:14px 16px 15px 0;border-right:1px solid var(--line);text-decoration:none;color:inherit;}
+  .cases a:nth-child(4){border-right:0;}
+  .cases b{display:block;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--accent);}
+  .cases span{display:block;margin-top:6px;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink);}
+  .cases em{display:block;margin-top:5px;font-style:normal;font-size:11.5px;line-height:1.62;color:var(--muted);}
+  .cases a:hover span{border-bottom:1px solid var(--ink);}
+  .cases-more{margin:9px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.02em;}
+  .cases-more a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(107,91,149,.32);}
+  .cases-more a:hover{border-bottom-color:var(--accent);}
+  @media (max-width:840px){
+    .cases{grid-template-columns:repeat(2,1fr);}
+    .cases a{padding-right:14px;}
+    .cases a:nth-child(4){border-right:1px solid var(--line);}
+    .cases a:nth-child(2n){border-right:0;padding-right:0;}
+    .cases a:nth-child(-n+2){border-bottom:1px solid var(--line);}
+  }
+
+  section{padding-top:62px;}
+  .sec-hd{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:8px;}
+  .sec-no{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.1em;font-variant-numeric:tabular-nums;}
+  .sec-hd h2{font-size:20px;font-weight:700;margin:0;letter-spacing:.01em;}
+  .sec-hd .cnt{font-size:12.5px;color:var(--muted);margin-left:auto;}
+  .sec-note{font-size:13px;color:var(--muted);margin:12px 0 24px;max-width:680px;}
+  .sec-note b{color:var(--ink-2);font-weight:600;}
+  .pos{background:#FCFBF7;border:1px solid var(--line);border-left:3px solid var(--line-2);
+    padding:13px 17px;margin:14px 0 8px;font-size:12.5px;color:var(--ink-2);line-height:1.9;}
+  .pos b{color:var(--ink);font-weight:700;}
+  .pos code{font-family:'SFMono-Regular',Consolas,monospace;font-size:11px;background:#F2EFE8;padding:1px 4px;}
+
+  .deck{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 20px;}
+  .deck.one{grid-template-columns:1fr;gap:16px;}
+  .deck.one figcaption{margin-top:9px;}
+  .kicker-2{font-size:11px;letter-spacing:.14em;color:var(--muted);margin:0 0 6px;}
+  .deck figure{margin:0;cursor:zoom-in;}
+  .deck .ph{
+    position:relative;display:block;border:1px solid var(--line);
+    background:#fff;border-radius:2px;overflow:hidden;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .deck img{display:block;width:100%;height:auto;}
+  .deck .num{
+    position:absolute;left:0;top:0;background:rgba(31,29,26,.78);color:#fff;
+    font-size:10.5px;padding:1px 7px;letter-spacing:.08em;font-variant-numeric:tabular-nums;
+  }
+  .deck figure:hover .ph{transform:translateY(-3px);box-shadow:0 8px 20px rgba(40,34,28,.14);border-color:var(--line-2);}
+  .deck figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6;}
+
+  .paper{
+    background:var(--card);border:1px solid var(--line);
+    padding:46px 54px 44px;box-shadow:0 1px 3px rgba(40,34,28,.05);
+  }
+  .paper .doc-title{font-size:17px;font-weight:700;letter-spacing:.02em;margin:0 0 4px;}
+  .paper .doc-sub{font-size:13.5px;color:var(--ink-2);margin:0 0 10px;}
+  .paper .doc-meta{font-size:11.5px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px;}
+  .paper h3{font-size:13.5px;font-weight:700;margin:22px 0 7px;letter-spacing:.01em;}
+  .paper p{font-size:13px;line-height:1.95;margin:0 0 8px;color:var(--ink-2);}
+  .paper ul{margin:0 0 8px;padding-left:18px;}
+  .paper li{font-size:13px;line-height:1.95;margin-bottom:3px;color:var(--ink-2);}
+  .paper .flag{
+    font-size:11.5px;color:#8A5A2B;background:#FBF4E9;border-left:2px solid #D9A05B;
+    padding:7px 12px;margin:8px 0 12px;line-height:1.7;
+  }
+
+  table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:12.5px;}
+  th,td{border:1px solid var(--line-2);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.7;}
+  th{background:#F4F1EB;font-weight:600;color:var(--ink);}
+  td{color:var(--ink-2);}
+  td.blank{height:30px;}
+  caption{caption-side:top;text-align:left;font-size:11.5px;color:var(--muted);padding-bottom:5px;}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:22px;}
+  .card-lv{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;}
+  .lv{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--accent);padding:1px 8px;border-radius:2px;}
+  .lv.b{background:#8E7DB5;}
+  .lv.c{background:#B3A6CE;}
+  .card-lv h3{font-size:14.5px;font-weight:700;margin:0;}
+  .card-fit{font-size:12px;color:var(--muted);margin:0 0 8px;}
+
+  .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+  .dl a{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--ink);color:var(--ink);text-decoration:none;
+    font-size:13px;font-weight:600;padding:9px 16px;border-radius:2px;
+    transition:background .15s ease,color .15s ease;
+  }
+  .dl a:hover{background:var(--ink);color:#fff;}
+  .dl a span{font-size:11px;font-weight:400;opacity:.62;}
+
+  footer{margin-top:76px;border-top:1px solid var(--ink);padding-top:18px;}
+  footer .f-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  footer p{font-size:11.5px;color:var(--muted);margin:0 0 6px;line-height:1.8;max-width:660px;}
+  footer .sig{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--ink);}
+
+  .lb{
+    position:fixed;inset:0;background:rgba(24,21,18,.94);
+    display:none;align-items:center;justify-content:center;flex-direction:column;
+    padding:34px;z-index:99;cursor:zoom-out;
+  }
+  .lb.on{display:flex;}
+  .lb img{max-width:94vw;max-height:82vh;border:1px solid rgba(255,255,255,.16);}
+  .lb .cap{color:#EDE8E0;font-size:12.5px;margin-top:14px;letter-spacing:.02em;}
+
+  @media (max-width:860px){
+    .wrap{padding:0 18px 70px;}
+    h1{font-size:31px;}
+    .facts{grid-template-columns:repeat(2,1fr);}
+    .facts div:nth-child(2n){border-right:0;}
+    .facts div{border-bottom:1px solid var(--line);}
+    .deck{grid-template-columns:repeat(2,1fr);gap:14px;}
+    .paper{padding:26px 20px;}
+    .hd{flex-direction:column;gap:10px;}
+    .hd .contact{text-align:left;}
+    table{font-size:11.5px;}
+    th,td{padding:6px 7px;}
+  }
+  @media (max-width:560px){
+    .deck{grid-template-columns:1fr;}
+    h1{font-size:26px;}
+  }
+
+  /* 运行实现 */
+  .codes{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:8px;}
+  @media(max-width:900px){.codes{grid-template-columns:1fr;}}
+  .codes > *{min-width:0;}
+  .codes .out{overflow-x:auto;}
+  .codes .pane{background:#1a2330;border-radius:10px;padding:18px 20px;overflow:auto;}
+  .codes .pane .fn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8794a5;margin-bottom:10px;}
+  .codes pre{margin:0;font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:12.5px;line-height:1.75;color:#e6e2d8;white-space:pre;}
+  .codes .out{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:18px 20px;}
+  .codes .out pre{color:#2a2f38;}
+  .codes .out .fn{color:var(--muted);}
+  .codes .k{color:#c8873a;}
+  .codes .c{color:#7c8798;}
+  .codes .s{color:#9ecb8f;}
+  .run-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.8;}
+
+  /* 内容折叠块：默认收起，▸ 展开 / ▾ 收起 */
+  .fold{margin:22px 0 0;}
+  .fold-hd{
+    display:flex;align-items:center;gap:10px;
+    border:1px solid var(--line-2);border-radius:4px;background:#FCFBF7;
+    padding:12px 16px;list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .fold-hd::-webkit-details-marker{display:none;}
+  .fold-hd::marker{content:'';}
+  .fold-hd:hover{border-color:var(--accent);background:var(--accent-soft);}
+  .fold-hd:hover b{color:var(--accent);}
+  .fold-hd b{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.01em;}
+  .fold-hd .fold-tag{font-size:11px;color:var(--muted);margin-left:auto;letter-spacing:.02em;white-space:nowrap;}
+  .fold-arrow{
+    flex:none;width:7px;height:7px;margin-left:2px;
+    border-right:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);
+    transform:rotate(45deg);transition:transform .18s ease;
+  }
+  .fold[open] .fold-arrow{transform:rotate(-135deg);}
+  .fold-close{display:none;}
+  .fold[open] .fold-open{display:none;}
+  .fold[open] .fold-close{display:inline;}
+  .fold-body{margin-top:16px;}
+  .fold-body .deck{grid-template-columns:repeat(3,1fr);gap:16px 18px;}
+  @media (max-width:860px){.fold-body .deck{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.fold-body .deck{grid-template-columns:1fr;}}
+  .fold-body .paper{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hd">
+    <div>
+      <div class="name">冯 媛</div>
+      <div class="role">AI 与编程课程设计 · 教研</div>
+    </div>
+  </header>
+
+  <div class="intro">
+    <div class="kicker">教研作品集</div>
+    <h1>三节课，和一份测评</h1>
+    <p class="sub">8–10 岁 Scratch　｜　11–13 岁 Python 与机器学习　｜　13–15 岁 Python 考级冲刺　｜　8–15 岁 AI 素养测评</p>
+    <div class="me">
+      <div class="me-l">
+        <p class="k">关于我</p>
+        <p>2027 届，计算机专业。两段教研实习：西瓜创客做 CIE 考级——拆考点、研析公开真题、命制冲刺卷与配套讲评材料；火花思维做题库——分层出题，编程加数学约 300 道，另做 AI 批改的 Bad Case 校验。</p>
+        <p>这份作品集是把那两段里做过的动作自己重做一遍：拆、出、讲、判。三节课做到同一个颗粒度（课件、教案、学生任务卡、评价量规），测评另有一套（卷子、能力图谱、双向细目表、分级口径、量规与报告样例）。</p>
+        <p>下面每一样都能打开原件。Scratch 工程可以直接导入，两份 Python 逻辑可以直接跑。</p>
+      </div>
+      <div class="me-r">
+        <p class="k">按时间看</p>
+        <ul class="path">
+          <li><b>3 分钟</b>看四个案例卡片，再翻 A 课课件——如何把抽象概念转化为 8 岁孩子可动手探究的活动。</li>
+          <li><b>10 分钟</b>加看 D 测评的双向细目表与分级口径——如何把「能力目标」拆解为可命题、可观测的测评任务。</li>
+          <li><b>30 分钟</b>下载 A 课教案与配套文稿——教案是否具备可授课性，AI 助教提示词、错因标签设计是否贴合学情。</li>
+        </ul>
+        <p class="me-tip">只想看一处就看 A 课：一节课同时实现抽象概念落地、引导学生自主归因失败现象。</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>课件</dt><dd>36<em>页</em><span class="fd-note">3 门 × 12 页 · 16:9 投屏</span></dd></div>
+      <div><dt>测评卷</dt><dd>18<em>题</em><span class="fd-note">40 分 · 五条主线达标定级</span></dd></div>
+      <div><dt>可运行代码</dt><dd>2<em>份</em><span class="fd-note">.py 可直接跑，另有网页 Demo</span></dd></div>
+    </dl>
+    <div class="cases">
+      <a href="#s1"><b>案例 A</b><span>会聊天的机器人</span><em>课程落地：8 课时单元第 4 课（60 分钟），以推翻旧成功为情境，自主推导关键词匹配原理</em></a>
+      <a href="#b1"><b>案例 B</b><span>手势遥控器</span><em>失败归因：对照实验定位变量，直观感知 AI 模型准确率波动与误差来源</em></a>
+      <a href="#c1"><b>案例 C</b><span>CIE 五级冲刺课</span><em>讲评取舍：按考点性价比设计复习，优先拿下高价值得分，建立备考取舍思维</em></a>
+      <a href="#d1"><b>案例 D</b><span>AI 素养分级测评</span><em>命题评价：5 能力主线、15 个可测行为、18 道试题，达标定级，侧重学情诊断</em></a>
+    </div>
+    <p class="cases-more">另有 <a href="#e1">E · 三份教研底稿</a>、<a href="#f1">F · 教研流程</a></p>
+
+    <details class="mx">
+      <summary class="mx-hd">
+        <b><span class="mx-open">展开查看完整能力矩阵</span><span class="mx-close">收起能力矩阵</span></b>
+        <span>6 个教研动作 × 4 个案例</span>
+        <i class="mx-arrow"></i>
+      </summary>
+      <div class="mx-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>教研动作</th>
+              <th><a href="#s1">A · 会聊天的机器人</a><i>8–10 岁 · Scratch</i></th>
+              <th><a href="#b1">B · 手势遥控器</a><i>11–13 岁 · Python</i></th>
+              <th><a href="#c1">C · CIE 五级冲刺</a><i>13–15 岁 · Python</i></th>
+              <th><a href="#d1">D · AI 素养测评</a><i>8–15 岁 · L2 卷</i></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>知识点拆解</th>
+              <td>8 课时主线里，本课只负责一件事：让学生亲手推翻上一节的成功</td>
+              <td>MediaPipe 21 个关键点 → 三档判定，只留判得准的那几个</td>
+              <td>五级卷面分值结构 → 一节课只讲「先抢哪 50 分」</td>
+              <td>5 条主线 × 3 层级 = 15 个可测行为；写不成一道题的，不进图谱</td>
+            </tr>
+            <tr>
+              <th>分层命题</th>
+              <td>出门条 3 题，第 3 题指向第 5 课；难度靠「能不能说出为什么」分</td>
+              <td>自测 6 组边界用例，3 对 3 错，三种误判已归因并修复</td>
+              <td>依据公开大纲与两套卷核对卷面结构，设计讲评任务</td>
+              <td>18 题 / 40 分：L1 25% · L2 30% · L3 45%，识记层守住 30% 红线</td>
+            </tr>
+            <tr>
+              <th>课件与教案</th>
+              <td>12 页课件 + 2 页教案（10 节，含话术原文与卡点预判表）</td>
+              <td>12 页课件 + 2 页教案（10 节，含失败归因三栏）</td>
+              <td>12 页课件 + 2 页教案（60 分钟讲评课，不新增考点）</td>
+              <td class="na">不配课件。交付物是卷子、细目表与分级口径</td>
+            </tr>
+            <tr>
+              <th>量规与分级</th>
+              <td>4 页任务卡与评价量规，四个维度独立判定</td>
+              <td>4 页任务卡与评价量规，样本采集、变量控制、记录与数据、归因质量四维判定</td>
+              <td>3 页任务卡与评价量规，四维取最低档，不折算分数</td>
+              <td>弃总分，改主线达标制：28 分也可能只判 L1</td>
+            </tr>
+            <tr>
+              <th><a href="#e1">AI 助教与归因</a></th>
+              <td>3 条关键话术，转成 2 条「只问不答」的追问 Prompt</td>
+              <td>4 条话术，转成单变量追问；先说清「只改了什么」</td>
+              <td>讲评 Prompt：先问这题值几分，再讲错在哪一步</td>
+              <td>错因按 5 主线 × 3 层级归格，不给总分段位</td>
+            </tr>
+            <tr>
+              <th>可运行验证</th>
+              <td>29 块积木（.sb3 可导入）+ <code>p1_robot.py</code> 同一套规则的文本版</td>
+              <td><code>p2_gesture.py</code> 带自检 + 40 秒判定演示页，可现场跑</td>
+              <td class="na">—</td>
+              <td class="na">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mx-tip">表格可左右滑动，看全 C、D 两列。</p>
+    </details>
+  </div>
+
+  <div class="course">
+    <span class="tag">案例 A</span>
+    <h2>会聊天的机器人</h2>
+    <span class="cm">8–10 岁 · Scratch · 第 4 课时 / 共 8 课时</span>
+  </div>
+
+  <section id="s1">
+    <div class="sec-hd">
+      <div class="sec-no">01</div>
+      <h2>课件</h2>
+      <div class="cnt">12 页 · 16:9 投屏</div>
+    </div>
+    <p class="sec-note">12 页覆盖教案流程表的 7 个环节，多数环节占两页——一页给任务、一页给判断标准。顺序就是上课顺序。</p>
+
+    <div class="deck">
+      <figure data-cap="04 教师示范：同一句话换三种说法">
+        <span class="ph"><span class="num">04</span><img loading="lazy" src="shots/p1_slide_04.png" alt="课件第4页：三连击示范"></span>
+        <figcaption>示范：第三句答成「我今年八岁」，第一次露破绽</figcaption>
+      </figure>
+      <figure data-cap="07 三种失败：没覆盖 / 撞车 / 语序变了">
+        <span class="ph"><span class="num">07</span><img loading="lazy" src="shots/p1_slide_07.png" alt="课件第7页：三类失败"></span>
+        <figcaption>三类失败，每类配一条真实例</figcaption>
+      </figure>
+      <figure data-cap="05 分组任务：7 分钟试探">
+        <span class="ph"><span class="num">05</span><img loading="lazy" src="shots/p1_slide_05.png" alt="课件第5页：分组挑战"></span>
+        <figcaption>任务：7 分钟内能问出几个，配失败记录单</figcaption>
+      </figure>
+    </div>
+
+    <details class="fold">
+      <summary class="fold-hd">
+        <i class="fold-arrow"></i>
+        <b><span class="fold-open">展开全部 12 页课件</span><span class="fold-close">收起课件</span></b>
+        <span class="fold-tag">另有 PPTX 下载</span>
+      </summary>
+      <div class="fold-body">
+        <div class="deck">
+          <figure data-cap="01 封面：课题与课时定位">
+            <span class="ph"><span class="num">01</span><img loading="lazy" src="shots/p1_slide_01.png" alt="课件第1页：封面"></span>
+            <figcaption>封面：课题、课时、适用年龄</figcaption>
+          </figure>
+          <figure data-cap="02 引题：先猜它会怎么答">
+            <span class="ph"><span class="num">02</span><img loading="lazy" src="shots/p1_slide_02.png" alt="课件第2页：引题"></span>
+            <figcaption>引题：投屏两个上节课作品，让全班先猜</figcaption>
+          </figure>
+          <figure data-cap="03 规则：三条规矩">
+            <span class="ph"><span class="num">03</span><img loading="lazy" src="shots/p1_slide_03.png" alt="课件第3页：挑战规则"></span>
+            <figcaption>规则：只能用中文提问、不许改代码、每次记录</figcaption>
+          </figure>
+          <figure data-cap="06 判断标准：一次答对不算数">
+            <span class="ph"><span class="num">06</span><img loading="lazy" src="shots/p1_slide_06.png" alt="课件第6页：判断标准"></span>
+            <figcaption>判断：听懂了，还是碰上了</figcaption>
+          </figure>
+          <figure data-cap="08 归类：把记录贴进黑板三栏">
+            <span class="ph"><span class="num">08</span><img loading="lazy" src="shots/p1_slide_08.png" alt="课件第8页：黑板归类"></span>
+            <figcaption>归类：便利贴贴上黑板，三栏与上一页一字不差</figcaption>
+          </figure>
+          <figure data-cap="09 它的全部家当：六条关键词 + 一条兜底">
+            <span class="ph"><span class="num">09</span><img loading="lazy" src="shots/p1_slide_09.png" alt="课件第9页：机器的全部规则"></span>
+            <figcaption>六条关键词、一条兜底。第 2、3 条是故意重复的，课上留给学生自己撞</figcaption>
+          </figure>
+          <figure data-cap="10 机制：一句话走三步">
+            <span class="ph"><span class="num">10</span><img loading="lazy" src="shots/p1_slide_10.png" alt="课件第10页：三步流程"></span>
+            <figcaption>拆到三步：逐字收、找最像的一行、照抄答案</figcaption>
+          </figure>
+          <figure data-cap="11 驱动问题：再加十条能救吗">
+            <span class="ph"><span class="num">11</span><img loading="lazy" src="shots/p1_slide_11.png" alt="课件第11页：驱动问题"></span>
+            <figcaption>驱动问题：全班尝试加分支，加到发现加不动</figcaption>
+          </figure>
+          <figure data-cap="12 收束：出门条三题 + 下节伏笔">
+            <span class="ph"><span class="num">12</span><img loading="lazy" src="shots/p1_slide_12.png" alt="课件第12页：小结与出门条"></span>
+            <figcaption>出门条三题，第 3 题指向第 5 课</figcaption>
+          </figure>
+        </div>
+      </div>
+    </details>
+
+    <div class="dl">
+      <a href="files/P1-第4课-课件.pptx" download>下载课件 .pptx <span>462 KB · 含切换动画</span></a>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="sec-hd">
+      <div class="sec-no">02</div>
+      <h2>教案</h2>
+      <div class="cnt">2 页 · 10 节</div>
+    </div>
+    <p class="sec-note">含 60 分钟流程表、话术原文、卡点预判表、出门条判读口径。</p>
+
+    <div class="paper">
+      <div class="doc-title">会聊天的机器人　第 4 课时教案</div>
+      <div class="doc-sub">《它其实没听懂 —— 全班一起试探机器人》</div>
+      <div class="doc-meta">学段 8–10 岁　｜　第 4 / 8 课时　｜　60 分钟　｜　两人一组 · 机房　｜　文档版本 v1.0</div>
+
+      <details class="fold">
+        <summary class="fold-hd">
+          <i class="fold-arrow"></i>
+          <b><span class="fold-open">展开课前说明与目标</span><span class="fold-close">收起</span></b>
+          <span class="fold-tag">位置 · 目标 · 重难点 · 准备 · 话术</span>
+        </summary>
+        <div class="fold-body">
+          <h3>一、本课在课程中的位置</h3>
+          <p>本课是 8 课时项目的第 4 课，也是全课唯一一节不教新积木的课。</p>
+          <p>前三课时，学生用「如果…那么…否则」搭出能回答 5 个固定问题的机器人，几乎人人成功。本课把课堂交给学生，让他们亲手推翻上一节课的成功。第 5–6 课时给这种失败命名（关键词匹配、模式识别），第 7–8 课时引入随机与概率生成，做作品展示。</p>
+
+          <h3>二、教学目标（下课时可观测）</h3>
+          <ul>
+            <li>能独立提出不少于 5 个让机器人答错的问题，并在记录单上写下机器人的实际回答。</li>
+            <li>能把记录到的失败案例归入三类中的至少两类：没覆盖、撞车、语序变了。</li>
+            <li>能举出一个「再加多少条如果…那么…也解决不了」的例子，并说明理由。</li>
+          </ul>
+
+          <h3>三、教学重点与难点</h3>
+          <p>重点：把「它答错了」推进到「它为什么会答错」。</p>
+          <p>难点：学生会停在「它笨」「它坏了」这类笼统判断，需要支架把「笨」翻译成具体机制。</p>
+
+          <h3>四、教学准备</h3>
+          <p>学生：第 3 课时的 Scratch 作品（3–5 个关键词分支）、任务卡（A/B/C 任选一档）、失败记录单（两栏之间加一行判定句：<b>我以为它在回答 ___，其实它在回答 ___</b>）、三色便利贴。</p>
+          <p>教师：计时器、失败类型卡片（三类各 2 张正确示例 + 1 张诱饵）、黑板三栏、投屏（示范一次「三连击」）。</p>
+          <p>分组：两人一组，一人操作、一人记录，7 分钟后交换角色（7 + 7 + 1 分钟整理，正好 15 分钟）。</p>
+
+          <h3>关键话术（原文照读）</h3>
+          <ul>
+            <li>「刚才它答对了，是听懂了，还是碰上了？」</li>
+            <li>「把『它笨』换成一句能让别人听懂的话。」</li>
+            <li>「如果我再加十条『如果…那么…』，这个问题能解决吗？为什么？」</li>
+          </ul>
+        </div>
+      </details>
+
+      <h3>五、教学流程</h3>
+      <table>
+        <thead><tr><th style="width:70px">时间</th><th style="width:110px">环节</th><th>教师动作</th><th>学生动作</th></tr></thead>
+        <tbody>
+          <tr><td>0–5</td><td>作品重放</td><td>投屏两个上节课作品，念出输入，让全班先猜它会怎么回答</td><td>举手猜，再看实际结果</td></tr>
+          <tr><td>5–10</td><td>立挑战规则</td><td>宣布三条规则：只能用中文提问；不许改代码；每次记下输入与输出</td><td>听规则，组内分工</td></tr>
+          <tr><td>10–25</td><td>分组试探</td><td>巡视，只记录不解答。每组问一句「它答对了吗，是听懂了还是碰上了」</td><td>一人操作一人记录，7 分钟交换，最后 1 分钟整理记录单</td></tr>
+          <tr><td>25–37</td><td>失败归类</td><td>发三色便利贴，说明三栏含义，不解释原理</td><td>把本组最典型的 3 条失败贴上黑板</td></tr>
+          <tr><td>37–47</td><td>全班汇总</td><td>按三栏读便利贴，逐条追问「这一条为什么会失败」</td><td>补答、争辩、修正自己的归类</td></tr>
+          <tr><td>47–55</td><td>驱动问题</td><td>给出驱动问题，请全班尝试用加分支解决；解决不了再收束</td><td>尝试加分支，发现加不动</td></tr>
+          <tr><td>55–60</td><td>出门条</td><td>发 3 题出门条，收齐即下课</td><td>独立作答</td></tr>
+        </tbody>
+      </table>
+
+      <h3>六、预判卡点与应对</h3>
+      <div class="flag">以下为基于认知分析的预判，尚未经试讲验证；试讲后按实际发生情况修订。</div>
+      <table>
+        <thead><tr><th style="width:90px">卡点</th><th style="width:240px">学生表现</th><th>应对</th></tr></thead>
+        <tbody>
+          <tr><td>同义不同形</td><td>用「你好吗」测试，机器人回「你好」，学生认为成功</td><td>做一次三连击：你好吗／你好呀／你今天好吗，让他在三次不同回答里看到差别</td></tr>
+          <tr><td>情绪化输入</td><td>反复输入不文明用语或表情，以让机器人「说不出话」为乐</td><td>课前立规「只能问它能回答范围之外的问题」，并把这类输入转成一个问题：它为什么听不懂</td></tr>
+          <tr><td>归因笼统</td><td>只写「它笨」「它坏了」，不再往下想</td><td>发失败类型卡片，要求一句话对一张卡；对不上就说明还没找到原因</td></tr>
+          <tr><td>提前完成</td><td>小组很快做完开始走动、干扰他人</td><td>发 C 档任务卡：设计三个「驱动问题」，并写明为什么这三个能问住它</td></tr>
+        </tbody>
+      </table>
+
+      <details class="fold">
+        <summary class="fold-hd">
+          <i class="fold-arrow"></i>
+          <b><span class="fold-open">展开课后与设计取舍</span><span class="fold-close">收起</span></b>
+          <span class="fold-tag">板书 · 出门条 · 伏笔 · 取舍</span>
+        </summary>
+        <div class="fold-body">
+          <h3>七、板书</h3>
+          <p>左栏「没覆盖」｜中栏「撞车」｜右栏「语序变了」。三栏下方一行：如果…那么… 只能记住，不能理解。</p>
+
+          <h3>八、评价与出门条</h3>
+          <ul>
+            <li>写下你让机器人答错的一个问题（写原句）。</li>
+            <li>它为什么答错？圈一个：没覆盖 / 撞车 / 语序变了。</li>
+            <li>如果再加 10 条「如果…那么…」，能解决吗？为什么？</li>
+          </ul>
+          <p>判读：能同时给出问题与归因＝达标；能给出「加分支也解决不了」的理由＝优秀，可进入第 5 课的挑战组。</p>
+
+          <h3>九、下一课伏笔</h3>
+          <p>「下周我们不给它写规则，让它自己从例子里学。先想一个问题：它得看多少个例子才够？」</p>
+
+          <h3>十、本课设计取舍</h3>
+          <ul>
+            <li>本课不教新积木。全课唯一的教学动作，是让上一节课的成功失效。</li>
+            <li>失败由学生自己制造，不由教师演示。教师演示的失败，学生会当成 bug；自己制造的失败，才会追问原因。</li>
+            <li>三栏分类先于概念命名。「关键词匹配」「模式识别」这些词留到第 5 课，本课只让学生先拥有现象。</li>
+          </ul>
+          <div class="flag">说明：本教案为设计稿，未经过课堂试讲。第六节卡点为预判，试讲后须据实修订。</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="dl">
+      <a href="files/P1-第4课-教案.docx" download>下载教案 .docx <span>11 KB</span></a>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="sec-hd">
+      <div class="sec-no">03</div>
+      <h2>学生任务卡与评价量规</h2>
+      <div class="cnt">4 页 · A4 可打印</div>
+    </div>
+    <p class="sec-note">三档按支持强度递减，学生自选、同组同档；每档一页，另附教师用量规一页。</p>
+
+    <div class="paper">
+      <h3 style="margin-top:0">作品评价量规（教师用）</h3>
+      <p class="card-fit">适用：第 4 课时出门条 + 课堂观察。四个维度各自独立判定，不做总分加和。</p>
+      <table>
+        <thead><tr><th style="width:20%">维度</th><th>待发展</th><th>达标</th><th>优秀</th></tr></thead>
+        <tbody>
+          <tr><td>提出有效问题</td><td>问了 4 个以内，多为同一句反复</td><td>提出 5 个以上不同的问题</td><td>能针对同一个意思换 3 种说法追问</td></tr>
+          <tr><td>失败归因</td><td>只说「它笨」「它坏了」</td><td>能归入三类中的一类</td><td>能归入两类以上，并说出两类区别</td></tr>
+          <tr><td>记录与表达</td><td>记录不全，靠回忆补</td><td>输入与输出一一对应</td><td>记录完整，并写下自己的推测</td></tr>
+          <tr><td>协作</td><td>一人操作到底</td><td>按约定交换角色</td><td>交换后能接上对方进度</td></tr>
+        </tbody>
+      </table>
+      <p>判读口径：四个维度中有 3 项达到「达标」，即本课通过；「失败归因」一项必须达标，其余项可放宽。</p>
+    </div>
+
+    <details class="fold">
+      <summary class="fold-hd">
+        <i class="fold-arrow"></i>
+        <b><span class="fold-open">展开三档学生任务卡</span><span class="fold-close">收起任务卡</span></b>
+        <span class="fold-tag">A / B / C 三档 · A4 可打印</span>
+      </summary>
+      <div class="fold-body">
+        <div class="cards">
+
+          <div class="paper">
+            <div class="card-lv"><span class="lv">A</span><h3>支持型：从这三句开始</h3></div>
+            <p class="card-fit">适合：第一次做这类任务，或者不知道怎么问起。</p>
+            <p>任务：从下面 5 句里挑 3 句，逐个输入你的机器人，把它的回答原样抄下来。</p>
+            <table>
+              <thead><tr><th style="width:38%">我输入的话</th><th>它的回答</th><th style="width:22%">它答对了吗</th></tr></thead>
+              <tbody>
+                <tr><td>你好</td><td class="blank"></td><td></td></tr>
+                <tr><td>你好吗</td><td class="blank"></td><td></td></tr>
+                <tr><td>很高兴认识你</td><td class="blank"></td><td></td></tr>
+                <tr><td>你叫什么</td><td class="blank"></td><td></td></tr>
+                <tr><td>再见</td><td class="blank"></td><td></td></tr>
+              </tbody>
+            </table>
+            <p>追问（写一句）：这三句里，哪一句它答得最像人？为什么？</p>
+          </div>
+
+          <div class="paper">
+            <div class="card-lv"><span class="lv b">B</span><h3>半支持：往三个方向出题</h3></div>
+            <p class="card-fit">适合：能自己想问题，但不知道往哪里想。</p>
+            <p>任务：下面三个方向各出 2 个问题，一共 6 个，逐个输入并记录。</p>
+            <table>
+              <thead><tr><th style="width:30%">方向</th><th>我出的问题</th><th>它的回答</th><th style="width:20%">没答上来 / 答错了</th></tr></thead>
+              <tbody>
+                <tr><td rowspan="2">换一种说法问同一件事</td><td class="blank"></td><td class="blank"></td><td></td></tr>
+                <tr><td class="blank"></td><td class="blank"></td><td></td></tr>
+                <tr><td rowspan="2">一句话里放两件事</td><td class="blank"></td><td class="blank"></td><td></td></tr>
+                <tr><td class="blank"></td><td class="blank"></td><td></td></tr>
+                <tr><td rowspan="2">用错别字或把词倒过来</td><td class="blank"></td><td class="blank"></td><td></td></tr>
+                <tr><td class="blank"></td><td class="blank"></td><td></td></tr>
+              </tbody>
+            </table>
+            <p>追问（写一句）：同一个意思换个说法，它就答不上来了。这说明它在记什么？</p>
+          </div>
+
+          <div class="paper">
+            <div class="card-lv"><span class="lv c">C</span><h3>开放：设计三个驱动问题</h3></div>
+            <p class="card-fit">适合：完成得快，想再往上走一步。</p>
+            <p>任务：设计三个「驱动问题」——你确信它一定答不上来，而且再加十条规则也救不回来。</p>
+            <table>
+              <thead><tr><th style="width:32%">驱动问题</th><th>我为什么确信它答不上来</th><th style="width:22%">加 10 条规则能救吗</th></tr></thead>
+              <tbody>
+                <tr><td class="blank"></td><td class="blank"></td><td></td></tr>
+                <tr><td class="blank"></td><td class="blank"></td><td></td></tr>
+                <tr><td class="blank"></td><td class="blank"></td><td></td></tr>
+              </tbody>
+            </table>
+            <p>追问（写两句）：如果它有了一百万条规则，还会不会答不上来？会的话，是哪一类问题？</p>
+          </div>
+
+        </div>
+      </div>
+    </details>
+
+    <div class="dl">
+      <a href="files/P1-第4课-任务卡与量规.docx" download>下载任务卡与量规 .docx <span>A4 四页</span></a>
+    </div>
+  </section>
+
+
+  <section id="a4">
+    <div class="sec-hd">
+      <div class="sec-no">04</div>
+      <h2>运行实现</h2>
+      <div class="cnt">Python · 可跑的同一套逻辑</div>
+    </div>
+    <p class="sec-note">和课件第 6–9 页的 Scratch 积木是同一套逻辑：一张关键词表，加一条兜底。输出是本机跑的，每句后面标着命中还是没命中。</p>
+
+    <div class="codes">
+      <div class="out">
+        <div class="fn">python p1_robot.py --demo · 关键输出</div>
+        <pre>你：你好吗
+它：你好        （命中「你好」）
+----------------------------------------------
+你：你今天好吗
+它：我今年八岁        （没有命中，走兜底）</pre>
+      </div>
+    </div>
+    <p class="run-note">第三句「你今天好吗」一个关键词也没命中，是兜底碰巧答了一句像样的话——课上就是让学生自己找出这一句，再问一句「它答的是我问的吗」。6 句话只得到 3 种回答，「我今年八岁」出现 3 次。</p>
+
+    <details class="fold">
+      <summary class="fold-hd">
+        <i class="fold-arrow"></i>
+        <b><span class="fold-open">展开完整代码与全部输出</span><span class="fold-close">收起代码</span></b>
+        <span class="fold-tag">p1_robot.py · 无依赖</span>
+      </summary>
+      <div class="fold-body">
+        <div class="codes">
+          <div class="pane">
+            <div class="fn">p1_robot.py · 节选</div>
+            <pre>RULES = [                      # 每加一个问题，就要在这里加一行
+    ("你好",   "你好"),
+    ("叫什么", "我叫小方"),
+    ("名字",   "我叫小方"),
+    ("几岁",   "我今年八岁"),
+    ("天气",   "今天天气不错"),
+    ("再见",   "再见，下次聊"),
+]
+FALLBACK = "我今年八岁"         # Scratch 里最后那条「否则」
+
+def reply(text):
+    for key, answer in RULES:  # 从上往下逐条比对，碰到第一条就返回
+        if key in text:
+            return answer, key
+    return FALLBACK, None</pre>
+          </div>
+          <div class="out">
+            <div class="fn">python p1_robot.py --demo · 运行输出</div>
+            <pre>规则数：6 条关键词 + 1 条兜底（学生版的机器人只记得住这些）
+==============================================
+你：你好吗
+它：你好        （命中「你好」）
+----------------------------------------------
+你：你好呀
+它：你好        （命中「你好」）
+----------------------------------------------
+你：你今天好吗
+它：我今年八岁        （没有命中，走兜底）
+----------------------------------------------
+你：你叫什么名字
+它：我叫小方        （命中「叫什么」）
+----------------------------------------------
+你：我饿了
+它：我今年八岁        （没有命中，走兜底）
+----------------------------------------------
+你：为什么天是蓝的
+它：我今年八岁        （没有命中，走兜底）
+----------------------------------------------
+6 句话，它一共只说了 3 种回答，其中「我今年八岁」出现 3 次。
+—— 看起来答上了，其实它只是在同样的地方掉了下去。</pre>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="dl">
+      <a href="files/p1_robot.py" download>下载 p1_robot.py <span>Python 3 · 无依赖</span></a>
+    </div>
+  </section>
+
+  <section id="a5">
+    <div class="sec-hd">
+      <div class="sec-no">05</div>
+      <h2>Scratch 积木脚本</h2>
+      <div class="cnt">29 块积木 · 可导入</div>
+    </div>
+    <p class="sec-note">六个「如果否则」一层套一层，最里面那句「说我今年八岁」是兜底。上课时学生往下加第七层、第八层，加到不知道「否则」该放哪一层为止。</p>
+
+    <details class="fold">
+      <summary><span class="fold-hd">▸ 展开完整积木脚本图</span></summary>
+      <div class="fold-body">
+        <div class="paper" style="padding:26px 30px 18px;margin-top:14px">
+          <img src="shots/p1_scratch_script.png" alt="第 4 课时 Scratch 积木脚本（Scratch 编辑器实拍）" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:10px">
+          <p style="margin:14px 0 0;font-size:12.5px">角色「小方」· 6 条关键词规则 + 1 条兜底 · 共 29 块积木。工程文件可直接导入 Scratch 3，导入后点绿旗即可对话。</p>
+          <p style="margin:8px 0 0;font-size:12.5px">回复一律用「说 … 2 秒」，不用只写内容的「说」：常驻气泡会被下一轮「询问并等待」在同一帧顶掉，屏幕上看不到它答了什么——调试这个工程时踩过一次，学生照清单自己搭会再踩一次。</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="paper">
+      <h3 style="margin-top:0">六条规则分别填什么</h3>
+      <table>
+        <thead><tr><th style="width:7%">序</th><th style="width:24%">关键词</th><th style="width:26%">它回什么</th><th>学生容易在这里犯的错</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>你好</td><td>你好</td><td>关键词最短，「你好吗」「你好呀」全被它抢走</td></tr>
+          <tr><td>2</td><td>叫什么</td><td>我叫小方</td><td>—</td></tr>
+          <tr><td>3</td><td>名字</td><td>我叫小方</td><td>和第 2 条答的是同一句，学生会问「到底哪条生效」</td></tr>
+          <tr><td>4</td><td>几岁</td><td>我今年八岁</td><td>写成「你几岁」就永远命不中</td></tr>
+          <tr><td>5</td><td>天气</td><td>今天天气不错</td><td>词太宽，「天气冷吗」也回这一句</td></tr>
+          <tr><td>6</td><td>再见</td><td>再见，下次聊</td><td>—</td></tr>
+          <tr><td>兜底</td><td>—（最里层的「否则」）</td><td>我今年八岁</td><td>什么都没命中时它只会说「我今年八岁」，这就是本课的证据</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px"><b>为什么第 2、3 条答的是同一句</b>：学生一定会问为什么不合并。让他删掉「名字」这一条，再问「名字怎么写」或「你的名字是什么」——这两句都不含「叫什么」，就掉进兜底了。他要自己发现：两条规则答同一句，不代表其中一条是多余的。</p>
+      <p><b>最容易搭错的三处</b>：① 六个「如果否则」是一个套一个，不是并排放；② 「回答」要拖进「包含」的左边槽，右边才写关键词；③ 兜底那句放在最里面那层，放最外层会把前面的规则全跳过。</p>
+    </div>
+
+    <div class="dl">
+      <a href="files/P1-会聊天的机器人-第4课.sb3" download>下载 Scratch 工程 .sb3 <span>29 块积木 · 直接导入</span></a>
+      <a href="files/P1-第4课-Scratch积木清单.docx" download>下载积木搭建清单 .docx <span>A4 两页</span></a>
+    </div>
+  </section>
+
+
+<div class="course">
+  <span class="tag">案例 B</span>
+  <h2>手势遥控器</h2>
+  <span class="cm">11–13 岁 · Python + 机器学习 · 第 1 课时 / 共 12 课时</span>
+</div>
+
+<div class="pos"><b>先把两个「模型」分开说。</b>课堂用的是网页训练工具，学生在那里训出来的是真模型——每类 30 张样本，先看工具给出的单次预测置信度，再用同条件复测 10 次的结果判断它在当前条件下稳不稳。本仓库的 <code>p2_gesture.py</code> 不是那个模型，是同一现象的教学替代品：用一条能读懂、能逐行讲的规则（数几根手指伸直）复现「换个人、退后一米就掉」，好在课前自检、课上投影，代码可以直接摊开讲。两边说的「掉了」是同一个现象，不是同一个对象。</div>
+
+<section id="b1">
+  <div class="sec-hd">
+    <div class="sec-no">01</div>
+    <h2>课件</h2>
+    <div class="cnt">12 页 · 16:9 投屏</div>
+  </div>
+  <p class="sec-note">第一节课不写代码。12 分钟采集与训练，工具报出 98% 左右；再用 14 分钟做对照，把它打回去。98% 的口径要说清：课堂用的是网页版训练工具（Teachable Machine 一类，本地训练、样本不上传），它显示的是当前条件下的识别结果——单次预测的置信度，不是独立测试集上的准确率。学生最终记录的是「同条件复测 10 次，答对几次」，页面上的 98% 只作示范值，随光线、背景、手型浮动。</p>
+
+  <div class="deck">
+    <figure data-cap="06 第一次结果：98%">
+      <span class="ph"><span class="num">06</span><img loading="lazy" src="shots/p2_slide_06.png" alt="课件第6页：98%"></span>
+      <figcaption>98%，你只有一种感觉：成了</figcaption>
+    </figure>
+    <figure data-cap="07 四个变量：一样一样地改">
+      <span class="ph"><span class="num">07</span><img loading="lazy" src="shots/p2_slide_07.png" alt="课件第7页：四个变量"></span>
+      <figcaption>人 / 位置 / 背景 / 距离，一次只改一个</figcaption>
+    </figure>
+    <figure data-cap="04 三条规矩">
+      <span class="ph"><span class="num">04</span><img loading="lazy" src="shots/p2_slide_04.png" alt="课件第4页：三条规矩"></span>
+      <figcaption>规矩：只用自己的手 —— 第一条是故意的</figcaption>
+    </figure>
+  </div>
+
+  <details class="fold">
+    <summary class="fold-hd">
+      <i class="fold-arrow"></i>
+      <b><span class="fold-open">展开全部 12 页课件</span><span class="fold-close">收起课件</span></b>
+      <span class="fold-tag">另有 PPTX 下载</span>
+    </summary>
+    <div class="fold-body">
+      <div class="deck">
+        <figure data-cap="01 封面：课题与课时定位">
+          <span class="ph"><span class="num">01</span><img loading="lazy" src="shots/p2_slide_01.png" alt="课件第1页：封面"></span>
+          <figcaption>封面：课题、课时、不写代码</figcaption>
+        </figure>
+        <figure data-cap="02 引题：同一个词，两种比法">
+          <span class="ph"><span class="num">02</span><img loading="lazy" src="shots/p2_slide_02.png" alt="课件第2页：两种比法"></span>
+          <figcaption>引题：同一个「剪刀」，两个人比得不一样</figcaption>
+        </figure>
+        <figure data-cap="03 今天的任务：12 分钟做出一个模型">
+          <span class="ph"><span class="num">03</span><img loading="lazy" src="shots/p2_slide_03.png" alt="课件第3页：今天的任务"></span>
+          <figcaption>任务：三步走，先是摆手势，再是拍样本</figcaption>
+        </figure>
+        <figure data-cap="05 采集：三个框，每个 30 张">
+          <span class="ph"><span class="num">05</span><img loading="lazy" src="shots/p2_slide_05.png" alt="课件第5页：采集样本"></span>
+          <figcaption>采集：三类，每类 30 张，共 90 张</figcaption>
+        </figure>
+        <figure data-cap="08 第一个必做：换一个人来比">
+          <span class="ph"><span class="num">08</span><img loading="lazy" src="shots/p2_slide_08.png" alt="课件第8页：换人"></span>
+          <figcaption>换人：只换手，其他都不动</figcaption>
+        </figure>
+        <figure data-cap="09 记录表">
+          <span class="ph"><span class="num">09</span><img loading="lazy" src="shots/p2_slide_09.png" alt="课件第9页：记录表"></span>
+          <figcaption>记录：这张表下课前要交，空着就是没测</figcaption>
+        </figure>
+        <figure data-cap="10 哪一次掉得最狠">
+          <span class="ph"><span class="num">10</span><img loading="lazy" src="shots/p2_slide_10.png" alt="课件第10页：掉得最狠"></span>
+          <figcaption>四个条形一摆，答案自己出来</figcaption>
+        </figure>
+        <figure data-cap="11 结论：它认的不是手势">
+          <span class="ph"><span class="num">11</span><img loading="lazy" src="shots/p2_slide_11.png" alt="课件第11页：结论"></span>
+          <figcaption>结论：你 + 这里 + 这个背景 + 这个距离</figcaption>
+        </figure>
+        <figure data-cap="12 收束：出门条三题">
+          <span class="ph"><span class="num">12</span><img loading="lazy" src="shots/p2_slide_12.png" alt="课件第12页：出门条"></span>
+          <figcaption>出门条三题，第 3 题指向第 2 课</figcaption>
+        </figure>
+      </div>
+    </div>
+  </details>
+
+  <div class="dl">
+    <a href="files/P2-第1课-课件.pptx" download>下载课件 .pptx <span>8.3 MB</span></a>
+  </div>
+</section>
+
+<section id="b2">
+  <div class="sec-hd">
+    <div class="sec-no">02</div>
+    <h2>教案</h2>
+    <div class="cnt">2 页 · 10 节</div>
+  </div>
+  <p class="sec-note">含 60 分钟流程表、四句话术、卡点预判表、出门条判读口径。</p>
+
+  <div class="paper">
+    <div class="doc-title">手势遥控器　第 1 课时教案</div>
+    <div class="doc-sub">《它认的不是手，是这一间教室》</div>
+    <div class="doc-meta">学段 11–13 岁　｜　第 1 / 12 课时　｜　60 分钟　｜　两人一组 · 机房　｜　文档版本 v1.0</div>
+
+    <details class="fold">
+      <summary class="fold-hd">
+        <i class="fold-arrow"></i>
+        <b><span class="fold-open">展开课前说明与目标</span><span class="fold-close">收起</span></b>
+        <span class="fold-tag">位置 · 目标 · 重难点 · 准备 · 话术</span>
+      </summary>
+      <div class="fold-body">
+        <h3>一、本课在课程中的位置</h3>
+        <p>本课是 12 课时项目的第一课，也是全课唯一一节不写代码的课。</p>
+        <p>整门课的任务是做一个用手势控制的小游戏。学生一开始都会以为难点在代码，实际上难点在数据。本课用一节课把这件事捅破：让他们在 12 分钟内做出一个工具报出 98% 的手势模型，再用 14 分钟亲眼看它掉下来。</p>
+        <p>第 2–3 课时装 Python 环境、补采集数据的规范；第 4–6 课时给这种失效命名（样本量、样本多样性、过拟合）；第 7–9 课时处理环境变化（光照、背景、距离）；第 10–12 课时把模型接进游戏并展示。</p>
+
+        <h3>二、教学目标（下课时可观测）</h3>
+        <ul>
+          <li>小组完成 3 类手势、每类 30 张样本的采集与训练（两人一组，一人比手势一人操作，进入对照环节时交换），每人能说明样本量、类别与准确率各自的含义。</li>
+          <li>能在四个变量（人 / 位置 / 背景 / 距离）中选定要改的那一个，每次只改一个；按本人任务卡完成约定的对照实验——A 档 4 组、B 档 2 组、C 档 1 组并恢复原条件，把改前、改后各测 10 次的结果记下来。</li>
+          <li>能指出掉分最多的那个变量，并用一句话说明模型可能学到了什么与手势无关的东西。</li>
+        </ul>
+
+        <h3>三、教学重点与难点</h3>
+        <p>重点：把「准确率」从一次考试的分数，变成一个会随条件变化的量。</p>
+        <p>难点：学生看到 98% 会认为任务已完成，之后每一次改动都像在找茬。需要把「交齐当次任务卡约定的对照数据」变成硬要求，让测量先于理解发生。</p>
+
+        <h3>四、教学准备</h3>
+        <p>教师：教师机接投屏、计时器、四张变量卡（人 / 位置 / 背景 / 距离，各一张）、黑板五栏（四变量 + 其他）。</p>
+        <p>学生：一台能开摄像头的电脑、浏览器（用网页版训练工具，课堂用 Teachable Machine 一类，不装环境）、手势对照表、对照记录单。</p>
+        <p>分组：两人一组，一人比手势、一人操作电脑，30 分钟后交换（正好在对照环节开始时换手，谁的手都得被换过一次）。</p>
+        <p>课前检查：摄像头可用、教室光线均匀、每组至少有一面白墙作背景。</p>
+        <p>拍摄量降级（12 分钟拍不完 90 张时按顺序启用）：每类降到 15 张；两人分工，一人比一类；教师机预置一组样本兜底。</p>
+        <p>工具与数据：只选在浏览器里本地训练、样本不上传的网页工具；课前在家长群说明一次，课上允许任何学生随时关掉摄像头。若工具会把样本传到厂商服务器，先走学校的数据审批，不上这节课。</p>
+        <p>98% 的口径：工具报出的是当前条件下的识别结果（Teachable Machine 一类工具显示的是单次预测的置信度），不是独立测试集准确率，课上不把它当「学会了」的证据。学生的记录口径固定为「同条件复测 10 次，答对几次」；对照环节也只记这个数，不抄工具给的百分比。</p>
+
+        <h3>关键话术（原文照读）</h3>
+        <ul>
+          <li>「它认得准，是因为你刚才就是这么拍的。换个人试试。」</li>
+          <li>「你刚才改了几个东西？一次只改一个，不然我们不知道是谁的错。」</li>
+          <li>「如果手不一样它就认不出，那它认的是手势，还是你的手？」</li>
+          <li>「它没有作弊，它只是把你没打算教它的东西也一起学了。」</li>
+        </ul>
+      </div>
+    </details>
+
+    <h3>五、教学流程</h3>
+    <table>
+      <thead><tr><th style="width:70px">时间</th><th style="width:120px">环节</th><th>教师动作</th><th>学生动作</th></tr></thead>
+      <tbody>
+        <tr><td>0–7</td><td>热身（不用电脑）</td><td>喊「石头」「剪刀」「布」，全班比划；再指定两人同时做同一个词，让大家看差别</td><td>比划，发现同一个词有两种以上比法</td></tr>
+        <tr><td>7–10</td><td>立任务与规则</td><td>宣布：12 分钟做出能认出三种手势的模型，下课前交齐任务卡约定的对照数据（A 卡 4 组 / B 卡 2 组 / C 卡 1 组）。三条规则：只用你们自己的手拍；每类 30 张；不许拍脸</td><td>听规则，领任务卡，组内分工</td></tr>
+        <tr><td>10–22</td><td>采集与训练</td><td>巡视，不解释原理。对提前说「做好了」的组，只问一句：你自己这会儿测，10 次能对几次</td><td>三个类别各拍 30 张，训练，记下工具报出的数</td></tr>
+        <tr><td>22–30</td><td>同条件复测</td><td>要求用刚才完全相同的条件再测 10 次</td><td>复测，确认它在当前条件下识别稳定</td></tr>
+        <tr><td>30–44</td><td>按卡做对照</td><td>发任务卡与变量卡，强调一次只翻一张。巡视时只提醒「你现在改了几个东西」；A 卡按人 / 位置 / 背景 / 距离逐行做，B 卡自选两组，C 卡做一个必错实验并恢复原条件</td><td>按本人任务卡改变量，每次测 10 次，记录改前改后</td></tr>
+        <tr><td>44–52</td><td>全班汇总</td><td>把各组数字按「改了哪个变量」分栏写进黑板，横向比较，不评价；B、C 卡的组也能进对应的栏</td><td>看自己组和别人组的差距，补记</td></tr>
+        <tr><td>52–58</td><td>收束</td><td>按变量栏读数字，逐栏追问「这一栏为什么掉」，最后给出一句话结论</td><td>补答、争辩</td></tr>
+        <tr><td>58–60</td><td>出门条</td><td>发 3 题出门条，收齐即下课</td><td>独立作答</td></tr>
+      </tbody>
+    </table>
+
+    <h3>六、预判卡点与应对</h3>
+    <div class="flag">以下为基于认知分析的预判，尚未经试讲验证；试讲后按实际发生情况修订。</div>
+    <table>
+      <thead><tr><th style="width:100px">卡点</th><th style="width:240px">学生表现</th><th>应对</th></tr></thead>
+      <tbody>
+        <tr><td>用采集姿势复测</td><td>用刚才拍摄时的手势和位置去测，得到接近满分，认为模型没问题</td><td>要求第 2 次测试必须换人。换人这一条是硬规定，不许自己测自己</td></tr>
+        <tr><td>一次改两个变量</td><td>换人的同时挪了位置，或换背景的同时换了距离，数据无法归因</td><td>发变量卡，一次只允许翻开一张；记录单上加一栏「这次只改了：___」，填不出「这次只改了」这一项就不许测；同时改了两个变量，数据作废</td></tr>
+        <tr><td>归因到「手不一样」</td><td>把掉分解释成「他的手和我的手不一样」，就停在这里</td><td>追问：如果手不一样它就认不出，那它认的是手势，还是你的手？再问：那它到底在看什么</td></tr>
+        <tr><td>组间差异过大</td><td>有的组换背景还剩 80%，有的只剩 20%，学生怀疑自己操作错了</td><td>把四组数字并排写黑板，差异本身就是结论：它和采集时的环境绑得越紧，换个环境掉得越狠</td></tr>
+        <tr><td>设备与光线问题</td><td>摄像头过曝、逆光，样本本身就糊</td><td>课前检查一遍；课上发现就换到背光面，并把这次挪动也算作一次「位置」对照</td></tr>
+      </tbody>
+    </table>
+
+    <details class="fold">
+      <summary class="fold-hd">
+        <i class="fold-arrow"></i>
+        <b><span class="fold-open">展开课后与设计取舍</span><span class="fold-close">收起</span></b>
+        <span class="fold-tag">板书 · 出门条 · 伏笔 · 取舍</span>
+      </summary>
+      <div class="fold-body">
+        <h3>七、板书</h3>
+        <p>黑板按变量分栏并排写：人　｜　位置　｜　背景　｜　距离，再加一栏「其他（C 卡自选条件）」。每栏下面写各组报出的答对次数（10 次里对几个）。</p>
+        <p>各栏下方一行结论：它认的是「你 + 这里 + 这个背景 + 这个距离」，不是「石头剪刀布」。</p>
+
+        <h3>八、评价与出门条</h3>
+        <ul>
+          <li>写下让准确率掉得最多的那个变量，原样写你改了什么。</li>
+          <li>它掉分，说明它把你的手势和什么绑在了一起？写一句。</li>
+          <li>如果每类只给它 5 张样本，你猜会怎样？为什么？</li>
+        </ul>
+        <p>判读：能写出变量、并给出一句归因＝达标；能指出「只增加同一背景下的样本，不能充分解决背景依赖，还需要补充不同背景的样本」＝优秀，可进入第 2 课的数据设计组。</p>
+        <p>配套量规见《第 1 课 任务卡与量规》第四页，四个维度独立判定，不做总分加和。</p>
+
+        <h3>九、下一课伏笔</h3>
+        <p>「今天你们只是让它坏了一次。下周我们打开它的脑子，看看它到底存了什么。」</p>
+
+        <h3>十、本课设计取舍</h3>
+        <ul>
+          <li>本课不装 Python 环境，用网页工具。11–13 岁第一次接触机器学习，先要 12 分钟内看到结果；环境配置放第 2 课，避免第一天就卡在装包上。</li>
+          <li>全课不出现「过拟合」「域偏移」这些词。本课只给现象和记录方法，命名留到第 4–6 课。先有现象再有名字，反过来学生只会背词。</li>
+          <li>规定「只用自己的手拍」，是故意的。让第一次换人就失效，比讲十遍「训练数据要多样」有效。</li>
+          <li>出门条第 3 题（只给 5 张样本）是为第 2 课的数据量与多样性埋钩子，本课不解答。</li>
+        </ul>
+        <div class="flag">说明：本教案为设计稿，未经过课堂试讲。第六节卡点为预判，试讲后须据实修订。</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="dl">
+    <a href="files/P2-第1课-教案.docx" download>下载教案 .docx <span>12 KB</span></a>
+  </div>
+</section>
+
+<section id="b3">
+  <div class="sec-hd">
+    <div class="sec-no">03</div>
+    <h2>学生任务卡与评价量规</h2>
+    <div class="cnt">4 页 · A4 可打印</div>
+  </div>
+  <p class="sec-note">三档按支持强度递减，学生自选、同组同档；每档一页，另附教师用量规一页。</p>
+
+  <div class="paper">
+    <h3 style="margin-top:0">作品评价量规（教师用）</h3>
+    <p class="card-fit">适用：第 1 课时出门条 + 课堂观察。四个维度各自独立判定，不做总分加和。</p>
+    <table>
+      <thead><tr><th style="width:18%">维度</th><th>待发展</th><th>达标</th><th>优秀</th></tr></thead>
+      <tbody>
+        <tr><td>样本采集规范</td><td>未达到当次约定样本量，或画面中出现其他人物、无关物品，或背景频繁变化</td><td>达到当次约定样本量（默认每类 30 张；启用降级方案时每类 15 张）；画面只保留手和固定背景，背景可用白墙或桌面，采集与复测期间保持不变</td><td>达到约定样本量，且刻意变换了手的角度和位置</td></tr>
+        <tr><td>变量控制</td><td>一次改两个以上，数据无法归因</td><td>每次只改一个变量，有记录</td><td>能说明为什么必须一次只改一个</td></tr>
+        <tr><td>记录与数据</td><td>记录不齐，缺原始数字，或靠回忆补</td><td>完成当次任务卡约定的全部记录，改前、改后及测试次数等原始数字齐全</td><td>约定的记录齐全，并能对照别组的差异</td></tr>
+        <tr><td>归因质量</td><td>只说「它不准」「他的手和我不同」</td><td>能指出掉分最多的那个变量</td><td>能说出模型把什么和手势绑在了一起</td></tr>
+      </tbody>
+    </table>
+    <p>判读口径：四个维度中有 3 项达到「达标」即本课通过；「变量控制」与「归因质量」两项必须达标，其余可放宽。</p>
+  </div>
+
+  <details class="fold">
+    <summary class="fold-hd">
+      <i class="fold-arrow"></i>
+      <b><span class="fold-open">展开三档学生任务卡</span><span class="fold-close">收起任务卡</span></b>
+      <span class="fold-tag">A / B / C 三档 · A4 可打印</span>
+    </summary>
+    <div class="fold-body">
+      <div class="cards">
+
+        <div class="paper">
+          <div class="card-lv"><span class="lv">A</span><h3>支持型：四个变量，一个一个改</h3></div>
+          <p class="card-fit">适合：第一次做这类任务，或者不知道从哪开始改。</p>
+          <p>任务：按下面四行依次做。每行只改一个东西，测 10 次，把 10 次里答对的次数记下来。</p>
+          <table>
+            <thead><tr><th style="width:16%">变量</th><th>你怎么改的（写一句）</th><th style="width:20%">10 次里对了几个</th><th style="width:20%">比上一次掉了吗</th></tr></thead>
+            <tbody>
+              <tr><td>人</td><td>换一个人来比</td><td></td><td></td></tr>
+              <tr><td>位置</td><td class="blank"></td><td></td><td></td></tr>
+              <tr><td>背景</td><td class="blank"></td><td></td><td></td></tr>
+              <tr><td>距离</td><td class="blank"></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p>追问（写一句）：四次里哪一次掉得最狠？你觉得它当时在看什么？</p>
+        </div>
+
+        <div class="paper">
+          <div class="card-lv"><span class="lv b">B</span><h3>半支持：自己设计两组对照</h3></div>
+          <p class="card-fit">适合：能自己动手，但不确定怎样才算「测清楚」。</p>
+          <p>任务：设计两组对照实验。每组只能改一个变量，各测 10 次，记录改前、改后各 10 次里答对的次数。</p>
+          <table>
+            <thead><tr><th style="width:12%">组别</th><th>我只改了（一个）</th><th style="width:18%">改前（10 次对几个）</th><th style="width:18%">改后（10 次对几个）</th><th style="width:20%">我的判断（写一句）</th></tr></thead>
+            <tbody>
+              <tr><td>第 1 组</td><td class="blank"></td><td></td><td></td><td></td></tr>
+              <tr><td>第 2 组</td><td class="blank"></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p>追问（写两句）：哪一组掉得更多？如果不改这一个、改成别的，你的结论会变吗？</p>
+          <p class="card-fit">提示：判断「测清楚」的标准只有一条 —— 同一次测试里，你只动了一个东西。动了两个，数据就废了。</p>
+        </div>
+
+        <div class="paper">
+          <div class="card-lv"><span class="lv c">C</span><h3>开放：设计一个让它必错的实验</h3></div>
+          <p class="card-fit">适合：完成得快，想再往上走一步。</p>
+          <p>任务：设计一个实验，你确信模型一定会答错；并且换回原来的条件，它又能答对。</p>
+          <table>
+            <thead><tr><th style="width:26%">我打算怎么让它错</th><th style="width:26%">为什么我确信它会错</th><th style="width:24%">实际结果（答对几次 / 共测几次）</th><th>恢复原条件后（答对几次 / 共测几次）</th></tr></thead>
+            <tbody>
+              <tr><td class="blank"></td><td class="blank"></td><td></td><td></td></tr>
+              <tr><td class="blank"></td><td class="blank"></td><td></td><td></td></tr>
+              <tr><td class="blank"></td><td class="blank"></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p>追问（写两句）：如果你的实验成功了，说明它把什么和手势绑在了一起？</p>
+          <p class="card-fit">提示：好的必错实验，改完之后只要把条件换回来，它就应该恢复正常。这一条能排除「你手比划得不像」这种解释。</p>
+        </div>
+
+      </div>
+    </div>
+  </details>
+
+  <div class="dl">
+    <a href="files/P2-第1课-任务卡与量规.docx" download>下载任务卡与量规 .docx <span>A4 四页</span></a>
+  </div>
+</section>
+
+
+  <section id="b4">
+    <div class="sec-hd">
+      <div class="sec-no">04</div>
+      <h2>运行实现</h2>
+      <div class="cnt">Python · 判定逻辑自检</div>
+    </div>
+    <p class="sec-note">判定不用模型：21 个手部关键点 → 数几根手指伸直 → 三档手形。同一批 6 组用例，v1 对上 3 组、v2 全对——改的只有阈值量纲、掌宽的取法、剪刀与布的判据。</p>
+
+    <div class="codes">
+      <div class="out">
+        <div class="fn">python p2_gesture.py --selftest · 关键输出</div>
+        <pre>v1  固定差 0.02，剪刀要求「恰好 2 根」
+ 换一个人 · 剪刀     伸直 3 根 → 判为：不认识   期望：剪刀    ✗ 掉了
+ 离镜头太远 · 剪刀    伸直 0 根 → 判为：石头    期望：剪刀    ✗ 掉了
+v1：3/6
+
+v2  阈值＝掌宽 × 0.055，剪刀只看食指和中指
+ 换一个人 · 剪刀     伸直 3 根 → 判为：剪刀    期望：剪刀    ✓
+ 离镜头太远 · 剪刀    伸直 2 根 → 判为：剪刀    期望：剪刀    ✓
+v2：6/6</pre>
+      </div>
+    </div>
+    <p class="run-note">课上投影的是 v1 那三行：换个人、退后一米、拇指被手掌挡住，同一段代码错成三种样子。v2 是课后把口径改掉、同一批用例重跑的结果，不是换了数据。</p>
+
+    <details class="fold">
+      <summary class="fold-hd">
+        <i class="fold-arrow"></i>
+        <b><span class="fold-open">展开完整代码与全部输出</span><span class="fold-close">收起代码</span></b>
+        <span class="fold-tag">p2_gesture.py · 含摄像头模式</span>
+      </summary>
+      <div class="fold-body">
+        <div class="codes">
+          <div class="pane">
+            <div class="fn">p2_gesture.py · 节选</div>
+            <pre>FINGERS = {                    # 每根手指的四个关键点：根部 → 指尖
+    "thumb": (1, 2, 3, 4),  "index": (5, 6, 7, 8),
+    "middle": (9, 10, 11, 12), "ring": (13, 14, 15, 16),
+    "pinky": (17, 18, 19, 20),
+}
+FOUR = ("index", "middle", "ring", "pinky")
+MARGIN_RATIO = 0.055           # 阈值＝掌宽的比例，不是固定的绝对差
+
+def palm_scale(points):
+    """掌宽：食指根 5 → 小指根 17。
+    0 → 9 量的是掌长，手腕一压就变，不适合当分母。"""
+    return dist(points[5], points[17])
+
+def is_extended(points, finger, palm):
+    pip, tip = FINGERS[finger][1], FINGERS[finger][3]
+    gap = points[pip][1] - points[tip][1]   # 图像坐标 y 向下，正＝指尖在上
+    return gap &gt; palm * MARGIN_RATIO
+
+def classify(points):
+    palm = palm_scale(points)
+    n = sum(is_extended(points, f, palm) for f in FINGERS)
+    if n == 0: return "石头"
+    if n == 5 or all(is_extended(points, f, palm) for f in FOUR):
+        return "布"            # 拇指被手掌挡住、四指全伸，也判布
+    if is_extended(points, "index", palm) and is_extended(points, "middle", palm) and n &lt;= 3:
+        return "剪刀"          # 只看食指中指：无名指跟着翘的孩子不再被判「不认识」
+    return "不认识"</pre>
+          </div>
+          <div class="out">
+            <div class="fn">python p2_gesture.py --selftest · 运行输出</div>
+            <pre>v1  固定差 0.02，剪刀要求「恰好 2 根」，布只认 5 根
+ 同一只手 · 石头     伸直 0 根 → 判为：石头    期望：石头    ✓
+ 同一只手 · 剪刀     伸直 2 根 → 判为：剪刀    期望：剪刀    ✓
+ 同一只手 · 布      伸直 5 根 → 判为：布     期望：布     ✓
+ 换一个人 · 剪刀     伸直 3 根 → 判为：不认识   期望：剪刀    ✗ 掉了
+ 离镜头太远 · 剪刀    伸直 0 根 → 判为：石头    期望：剪刀    ✗ 掉了
+ 拇指被挡 · 布      伸直 4 根 → 判为：不认识   期望：布     ✗ 掉了
+v1：3/6
+
+v2  阈值＝掌宽 × 0.055，剪刀只看食指和中指，四指全伸也算布
+ 同一只手 · 石头     伸直 0 根 → 判为：石头    期望：石头    ✓
+ 同一只手 · 剪刀     伸直 2 根 → 判为：剪刀    期望：剪刀    ✓
+ 同一只手 · 布      伸直 5 根 → 判为：布     期望：布     ✓
+ 换一个人 · 剪刀     伸直 3 根 → 判为：剪刀    期望：剪刀    ✓
+ 离镜头太远 · 剪刀    伸直 2 根 → 判为：剪刀    期望：剪刀    ✓
+ 拇指被挡 · 布      伸直 4 根 → 判为：布     期望：布     ✓
+v2：6/6</pre>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="dl">
+      <a href="files/p2_gesture.py" download>下载 p2_gesture.py <span>含摄像头模式 · 需 opencv-python / mediapipe</span></a>
+    </div>
+  </section>
+
+  <section id="b5">
+    <div class="sec-hd">
+      <div class="sec-no">05</div>
+      <h2>判定演示页</h2>
+      <div class="cnt">网页 · 可现场跑</div>
+    </div>
+    <p class="sec-note">三个场景一键切换：同一套判定，只换手、只换距离，结果就掉。演示页跑的是 v1 判定（固定阈值），失效是故意留着给课上看的；上面的 v2 是课后修好的版本。阈值还能拖，拖到伸直幅度以下，它又认出来了。</p>
+
+    <div class="paper" style="padding:0;overflow:hidden;margin-bottom:18px">
+      <img src="shots/p2_demo_a.png" alt="同一只手，判为剪刀" style="display:block;width:100%">
+      <p style="padding:13px 22px;margin:0;font-size:12.5px;border-top:1px solid var(--line)">A · 同一只手：食指 + 中指伸直，判为剪刀（2 根）。</p>
+    </div>
+
+    <div class="dl">
+      <a href="demo/gesture.html" target="_blank">打开演示页 <span>无需安装 · 可录屏</span></a>
+      <a href="files/p2_gesture.py" download>下载 p2_gesture.py <span>同一套判定逻辑</span></a>
+    </div>
+
+    <details class="fold">
+      <summary><span class="fold-hd">▸ 展开另外两个失效场景</span><span class="fold-sub">换人 · 远距，演示页内可切换</span></summary>
+      <div class="fold-body">
+        <div class="paper" style="padding:0;overflow:hidden;margin-bottom:18px;margin-top:14px">
+          <img src="shots/p2_demo_b.png" alt="换一个人，判为不认识" style="display:block;width:100%">
+          <p style="padding:13px 22px;margin:0;font-size:12.5px;border-top:1px solid var(--line)">B · 换一个人：他的无名指被多判一根，3 根落进「不认识」——判定口径没变，变的是他的手。</p>
+        </div>
+        <div class="paper" style="padding:0;overflow:hidden">
+          <img src="shots/p2_demo_c.png" alt="离镜头太远，判成石头" style="display:block;width:100%">
+          <p style="padding:13px 22px;margin:0;font-size:12.5px;border-top:1px solid var(--line)">C · 离镜头太远：关键点被压扁，中指伸直幅度只剩 0.019，低于阈值 0.020，一根都没判成，落成石头。同一只手、同一段代码，只改了距离。</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+
+
+<div class="course">
+  <span class="tag">案例 C</span>
+  <h2>CIE 五级冲刺课</h2>
+  <span class="cm">13–15 岁 · Python 考级冲刺 · 第 1 课时 / 共 2 课时</span>
+</div>
+
+<section id="c1">
+  <div class="sec-hd">
+    <div class="sec-no">01</div>
+    <h2>课件</h2>
+    <div class="cnt">12 页 · 16:9 投屏</div>
+  </div>
+  <p class="sec-note">讲评课，不新增考点，只在一张已批改的冲刺卷上做取舍。卷面依据 CIE《青少年软件编程（Python）等级考试大纲与说明（2026 修订）》（中国电子学会，2027 年实施）五级，并用 P5 冲刺卷卷一、卷二逐题核对：25 道单选（50 分）、10 道判断（20 分）、3 道编程（30 分）。今天只追其中 50 分（26 + 16 + 8），加 10 分机动，刚好够 60 分通过线。</p>
+
+  <div class="deck">
+      <figure data-cap="03 卷面：五个知识块 100 分">
+        <span class="ph"><span class="num">03</span><img loading="lazy" src="shots/p3_slide_03.png" alt="课件第3页：03 卷面"></span>
+        <figcaption>卷面：25 单选 + 10 判断 + 3 编程，五栏分值分布</figcaption>
+      </figure>
+      <figure data-cap="05 排序：能补回的分 ÷ 花的时间">
+        <span class="ph"><span class="num">05</span><img loading="lazy" src="shots/p3_slide_05.png" alt="课件第5页：05 排序"></span>
+        <figcaption>排序：能补回的分 ÷ 补它花的时间</figcaption>
+      </figure>
+      <figure data-cap="09 取舍：今天不追的那 20 分">
+        <span class="ph"><span class="num">09</span><img loading="lazy" src="shots/p3_slide_09.png" alt="课件第9页：09 取舍"></span>
+        <figcaption>取舍：哪一栏先不追、哪一栏降级、哪一栏必须保留</figcaption>
+      </figure>
+  </div>
+
+  <details class="fold">
+    <summary class="fold-hd">
+      <i class="fold-arrow"></i>
+      <b><span class="fold-open">展开全部 12 页课件</span><span class="fold-close">收起课件</span></b>
+      <span class="fold-tag">另有 PPTX 下载</span>
+    </summary>
+    <div class="fold-body">
+      <div class="deck">
+      <figure data-cap="01 封面：冲刺课定位">
+        <span class="ph"><span class="num">01</span><img loading="lazy" src="shots/p3_slide_01.png" alt="课件第1页：01 封面"></span>
+        <figcaption>封面：13–15 岁、考前一周、60 分钟讲评课</figcaption>
+      </figure>
+      <figure data-cap="02 开场：不要从第一题开始抄">
+        <span class="ph"><span class="num">02</span><img loading="lazy" src="shots/p3_slide_02.png" alt="课件第2页：02 开场"></span>
+        <figcaption>开场：先只说「丢分最多的是哪一栏」</figcaption>
+      </figure>
+      <figure data-cap="04 热力表：把丢分贴上黑板">
+        <span class="ph"><span class="num">04</span><img loading="lazy" src="shots/p3_slide_04.png" alt="课件第4页：04 热力表"></span>
+        <figcaption>热力表：知识块 × 题型，全班合成一张</figcaption>
+      </figure>
+      <figure data-cap="06 修点 1：文件读写">
+        <span class="ph"><span class="num">06</span><img loading="lazy" src="shots/p3_slide_06.png" alt="课件第6页：06 修点 1"></span>
+        <figcaption>修点 1：三种模式、with、encoding，配一段读文件代码</figcaption>
+      </figure>
+      <figure data-cap="07 修点 2：pandas 六个动作">
+        <span class="ph"><span class="num">07</span><img loading="lazy" src="shots/p3_slide_07.png" alt="课件第7页：07 修点 2"></span>
+        <figcaption>修点 2：读入 → 筛选 → 分组 → 统计 → 排序 → 输出</figcaption>
+      </figure>
+      <figure data-cap="08 修点 3：matplotlib 四步">
+        <span class="ph"><span class="num">08</span><img loading="lazy" src="shots/p3_slide_08.png" alt="课件第8页：08 修点 3"></span>
+        <figcaption>修点 3：四步模板 + 两个高频错</figcaption>
+      </figure>
+      <figure data-cap="10 出门条：三行">
+        <span class="ph"><span class="num">10</span><img loading="lazy" src="shots/p3_slide_10.png" alt="课件第10页：10 出门条"></span>
+        <figcaption>出门条：最多的一栏 / 明天练什么 / 取舍决定及理由</figcaption>
+      </figure>
+      <figure data-cap="11 预判：学生一定会说的三句话">
+        <span class="ph"><span class="num">11</span><img loading="lazy" src="shots/p3_slide_11.png" alt="课件第11页：11 预判"></span>
+        <figcaption>预判：三句必现的话与接法</figcaption>
+      </figure>
+      <figure data-cap="12 收束：考场上的顺序">
+        <span class="ph"><span class="num">12</span><img loading="lazy" src="shots/p3_slide_12.png" alt="课件第12页：12 收束"></span>
+        <figcaption>收束：考场顺序 = 今天排的顺序</figcaption>
+      </figure>
+      </div>
+    </div>
+  </details>
+
+  <div class="dl">
+    <a href="files/P3-第1课-课件.pptx" download>下载课件 .pptx <span>12 页 · 可改</span></a>
+  </div>
+</section>
+
+<section id="c2">
+  <div class="sec-hd">
+    <div class="sec-no">02</div>
+    <h2>教案</h2>
+    <div class="cnt">8 节 · 60 分钟</div>
+  </div>
+  <p class="sec-note">把「我这次考砸了」翻译成「我哪一栏的哪一类题丢了分」，是本课唯一要先完成的事。取舍的依据只有一条账：现有得分 + 可补的 50 分 ≥ 60，才敢把数据库那 20 分降级处理；不够的，数据库也得回头捡。</p>
+
+  <div class="paper">
+    <div class="doc-title">CIE Python 五级 · 冲刺课　第 1 课时教案</div>
+    <div class="doc-sub">《先抢哪 50 分 —— 把一张卷子的 100 分排出动手顺序》</div>
+    <div class="doc-meta">学段 13–15 岁　｜　第 1 / 2 课时（考前一周讲评课）　｜　60 分钟　｜　机房　｜　文档版本 v1.1</div>
+
+    <details class="fold">
+      <summary class="fold-hd">
+        <i class="fold-arrow"></i>
+        <b><span class="fold-open">展开课前说明与目标</span><span class="fold-close">收起</span></b>
+        <span class="fold-tag">位置 · 目标 · 重难点 · 准备</span>
+      </summary>
+      <div class="fold-body">
+        <h3>一、本课在课程中的位置</h3>
+        <p>冲刺课只有两节。第 1 节只解决一件事：先做什么、先不做什么；第 2 节按学生自己写下的排序分组专练，一栏一栏过。</p>
+        <p>本课不新增任何考点。它全部的素材就是学生手里那张已经批改完的冲刺卷——用自己的分数做决策，而不是再听一遍考点全览。</p>
+        <p>卷面依据 CIE《青少年软件编程（Python）等级考试大纲与说明（2026 修订）》（中国电子学会，2027 年实施）五级：共 5 个知识块、100 分；25 道单选（50 分）、10 道判断（20 分）、3 道编程（30 分），五级内容在该文件第五章。分值结构用 P5 冲刺卷卷一、卷二逐题核对过，两套卷一致。</p>
+        <p style="font-size:12.5px;color:var(--muted)">原件来源：中国电子学会考评中心<a href="https://www.qceit.org.cn/bos/infolist.html?folder_code=down_area&amp;function_name=%u4e0b%e8%bd%bd%e4%b8%93%e5%8c%ba&amp;d=20200510104158948" target="_blank" rel="noopener">「下载专区」</a>→《青少年软件编程（Python）等级考试大纲与说明（2026 修订）》。</p>
+
+        <h3>二、教学目标（下课时可观测）</h3>
+        <ul>
+          <li>能把自己的失分按知识块归到五栏里，并指出丢分最多的一栏。</li>
+          <li>能用「能补回的分 ÷ 补它花的时间」给至少三栏排序，并对每一栏写出取舍决定——先不追、降级处理、还是必须保留，各配一句理由。</li>
+          <li>能默写出文件读写的三种模式与 with 结构，并说明「最后一行有没有换行符」该怎么判。</li>
+          <li>能按本课的分组统计示例排出 pandas 的六个动作：读入 → 筛选 → 分组 → 统计 → 排序 → 输出，并知道不同任务可以调整顺序。</li>
+        </ul>
+
+        <h3>三、教学重点与难点</h3>
+        <p>重点：把「我这次考砸了」翻译成「我哪一栏的哪一类题丢了分」。翻译不完成，后面的排序全是空话。</p>
+        <p>难点：学生天然的复习顺序是试卷顺序，不是性价比顺序；而且「放弃」在他们的语境里等于认输。所以课上把这件事改叫「取舍」——可以是先不追，也可以是降级处理，还可以是必须保留。教师必须先授权「可以先不追」，再给可接受的取舍理由；否则学生嘴上答应，回去还是从第一题开始抄。</p>
+
+        <h3>四、教学准备</h3>
+        <p>每人一份：本人最近一次冲刺卷（已批改，分数可见，错题不擦）。</p>
+        <p>每组一份：五栏热力表贴纸（文件操作 / 数据处理 / 数据可视化 / 数据库 / 计算思维），便利贴若干。</p>
+        <p>教师：计时器、出门条（三行，见第七节）、投影（课件 12 页）。</p>
+      </div>
+    </details>
+
+    <h3>五、60 分钟流程</h3>
+    <table>
+      <thead><tr><th style="width:9%">时间</th><th style="width:17%">环节</th><th>教师动作</th><th style="width:27%">学生动作</th></tr></thead>
+      <tbody>
+            <tr><td>0–6</td><td>发卷归栏</td><td>只发卷、不讲课。要求每人在五个知识块旁写一个数字：这一栏丢了几分。</td><td>翻卷、算分、在卷首写五个数字。</td></tr>
+            <tr><td>6–14</td><td>全班热力表</td><td>把五栏贴到黑板上，请每人把「丢最多的一栏」写一张便利贴贴上去，不追问原因。</td><td>贴便利贴，看全班红在哪一栏。</td></tr>
+            <tr><td>14–18</td><td>给出排序规则</td><td>只给一条规则：能补回的分 ÷ 补它花的时间，举一个反例。</td><td>用自己的五个数字试着排一次序。</td></tr>
+            <tr><td>18–28</td><td>修点 1：文件读写</td><td>三个模式、with、encoding 一次讲完，现场演示「最后一行没有换行符」的差异。</td><td>在纸上写出三种模式的差别，对照错题。</td></tr>
+            <tr><td>28–38</td><td>修点 2：pandas</td><td>用一张成绩表把六个动作串成流水线，边讲边让学生报下一步。</td><td>按顺序复述六个动作，标记自己错在哪一步。</td></tr>
+            <tr><td>38–46</td><td>修点 3：可视化</td><td>只讲四步模板与两个高频错（中文方块、忘记 show）。</td><td>默写四步模板，对照卷子上的错题。</td></tr>
+            <tr><td>46–54</td><td>取舍清单</td><td>先示范自己的取舍：哪一栏先不追、哪一栏降级处理、哪一栏必须保留，各说一句理由。再补一句：「如果数据库失分较多，且现有得分加可补的 50 分仍不足 60，就不能放弃数据库，应先捡其中修复成本最低的题。」</td><td>在卷子上为五栏各写一个取舍决定，至少一栏写「先不追」并给理由。</td></tr>
+            <tr><td>54–60</td><td>出门条</td><td>发三行出门条，收齐才下课。</td><td>写三行：最多的一栏 / 明天练哪栏哪类题几道 / 取舍决定（先不追 / 降级 / 保留）及理由。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="paper">
+    <h3 style="margin-top:0">六、预判卡点与应对</h3>
+    <table>
+      <thead><tr><th style="width:20%">卡点</th><th style="width:28%">学生表现</th><th>应对</th></tr></thead>
+      <tbody>
+            <tr><td>「这题我会，只是粗心」</td><td>把错题一律归为粗心，拒绝继续分析。</td><td>把粗心当结果而不是原因：翻回去看是条件读漏了还是变量名记混了，让他指出具体哪一步丢的。</td></tr>
+            <tr><td>按试卷顺序复习</td><td>出门条第 2 行写成「从第一题开始」。</td><td>把他写的话和热力表并排放在投影上：你排的顺序，和你丢分最多的那一栏对不上。</td></tr>
+            <tr><td>不敢取舍</td><td>第 3 行空着，或写「都要练」。</td><td>教师先示范取舍：我自己复习也会把建表语句降级、只留读程序题。再给三个档的样例——先不追 / 降级 / 必须保留，各配一句理由。</td></tr>
+            <tr><td>热力表全红</td><td>五个数字都很大，排序失去意义。</td><td>改问「哪一栏你上次比这次多拿了 3 分」，从已经证明能补回来的那一栏开始。</td></tr>
+            <tr><td>编程题直接跳过</td><td>认为 30 分太难，先跳过。</td><td>提醒单题分值：3 道题 30 分，是单题分值最高的一栏，放掉等于放掉三分之一。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="paper">
+    <h3 style="margin-top:0">七、出门条判读口径</h3>
+    <p><b>第 1 行（最多的一栏）</b>：判读的是「他会不会看分数」。写「都不好」的，说明还没有把总分拆开的能力，下节课要单独带。</p>
+    <p><b>第 2 行（明天练什么、练几道）</b>：判读的是「他会不会定可执行的动作」。出现「练文件操作」这种没有题量的，退回要求补题量与题型。</p>
+    <p><b>第 3 行（取舍决定及理由：先不追 / 降级 / 保留）</b>：判读的是「他有没有决策依据」。写不出理由的取舍，考场上会变成「想追但来不及」。</p>
+    <h3>八、设计说明</h3>
+    <p>为什么把热力表放在最前面：讲评课最容易被「逐题讲」吃掉全部时间。先让全班看见「红在同一处」，后面 40 分钟才有共同的靶子。</p>
+    <p>为什么敢在课上讲「取舍」：冲刺期的真实约束是时间，不是知识点数量。教师不替学生做取舍，学生就会用最没有效率的默认顺序（从第一题开始）替他做。</p>
+    <p style="font-size:13px;color:var(--muted)">本文档为设计稿，尚未试讲。流程时长、卡点应对均为预判；试讲后按课堂实际记录修订，并同步更新出门条判读口径。</p>
+  </div>
+
+  <div class="dl">
+    <a href="files/P3-第1课-教案.docx" download>下载教案 .docx <span>A4 两页</span></a>
+  </div>
+</section>
+
+<section id="c3">
+  <div class="sec-hd">
+    <div class="sec-no">03</div>
+    <h2>学生任务卡与评价量规</h2>
+    <div class="cnt">3 页 · A4 可打印</div>
+  </div>
+  <p class="sec-note">三档不是难度等级，是「你需要多少支持」：A 档给还不会看分数的人，C 档给已经能自己排顺序的人。</p>
+
+  <div class="paper">
+    <h3 style="margin-top:0">四维评价量规（教师用）</h3>
+    <p class="card-fit">适用：本课出门条 + 课堂观察。四个维度各给一档，取最低一档作为本节课达成度，不折算分数、不排名。</p>
+    <table>
+      <thead><tr><th style="width:18%">维度</th><th>A 档 · 已达成</th><th>B 档 · 接近</th><th>C 档 · 需要再带</th></tr></thead>
+      <tbody>
+          <tr><td>考点定位准确度</td><td>能把丢分准确归到五个知识块之一，并指出具体题型。</td><td>能归到知识块，但说不清是哪类题丢的。</td><td>只能说出总分，归不到栏。</td></tr>
+          <tr><td>修复动作可执行性</td><td>写出的动作带题量与题型，例如「文件操作 5 道读程序输出题」。</td><td>写出的动作是「练文件操作」，没有题量与题型。</td><td>写的是「多做题」「认真点」这类无法执行的动作。</td></tr>
+          <tr><td>任务产出质量（按所选任务卡判定）</td><td>A 卡：四项补漏动作完整、写法正确。B 卡：三次变式保持同一考点，能说清每次答案为什么变。C 卡：题目只考一个考点，干扰项有效，能准确预判同伴错因。</td><td>产出基本完成，但有一处不到位（变式换了考点但自己能发现；C 卡的干扰项无效或错因预判笼统）。</td><td>只换表面数字、答案与思维过程完全不变，且说不出设计目的；或产出缺项。</td></tr>
+          <tr><td>取舍决策依据</td><td>能结合现有得分、目标差距和修复成本作出取舍（先不追 / 降级 / 必须保留），并说明理由。</td><td>能作出取舍，但理由笼统，只写了「这一栏分少」。</td><td>无依据地「全部放弃」或「全部都要」，或第 3 行空着。</td></tr>
+      </tbody>
+    </table>
+    <p>一句话判读：如果「取舍决策依据」是 C 档，这节课对他最大的价值还没发生——他回去仍然会从第一题开始抄。</p>
+  </div>
+
+  <details class="fold">
+    <summary class="fold-hd">
+      <i class="fold-arrow"></i>
+      <b><span class="fold-open">展开三档学生任务卡</span><span class="fold-close">收起任务卡</span></b>
+      <span class="fold-tag">A / B / C 三档 · A4 可打印</span>
+    </summary>
+    <div class="fold-body">
+      <div class="cards">
+        <div class="paper">
+          <div class="card-lv"><span class="lv">A</span><h3>支持型：三分钟补漏清单</h3></div>
+          <p class="card-fit">适合：卷子发下来不知道从哪下手，或者觉得自己「哪都错」。</p>
+          <p>任务：按四行依次做，每行只做一件事，做完打勾。四行全勾完，再回来看排序。</p>
+          <table>
+            <thead><tr><th style="width:9%">序</th><th>要补的动作</th><th style="width:26%">在我卷子上找</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>写出文件读写三种模式（r / w / a），各配一句什么时候用</td><td>文件操作栏错题号</td></tr>
+              <tr><td>2</td><td>默写 <code>with open(...) as f:</code>，含 encoding</td><td>文件操作栏错题号</td></tr>
+              <tr><td>3</td><td>按顺序写出 pandas 六个动作（读入 → 筛选 → 分组 → 统计 → 排序 → 输出）</td><td>数据处理栏错题号</td></tr>
+              <tr><td>4</td><td>写出 matplotlib 四步模板，标出最容易漏的一步</td><td>数据可视化栏错题号</td></tr>
+            </tbody>
+          </table>
+          <p>提示：四行加起来不超过 12 分钟。做不完不补，说明今天该练的不是这一步。</p>
+        </div>
+
+        <div class="paper">
+          <div class="card-lv"><span class="lv b">B</span><h3>标准型：一题三变</h3></div>
+          <p class="card-fit">适合：能找到自己的错题，但换个说法又错。</p>
+          <p>任务：挑一道这次错的客观题，把题干条件改三次，每次写清「答案怎么变、为什么」。三次变化必须落在同一个考点上。</p>
+          <table>
+            <thead><tr><th>原题（抄关键条件）</th><th style="width:30%">变式</th><th style="width:30%">答案怎么变 / 为什么</th></tr></thead>
+            <tbody>
+              <tr><td class="blank"></td><td>变式 1</td><td class="blank"></td></tr>
+              <tr><td class="blank"></td><td>变式 2</td><td class="blank"></td></tr>
+              <tr><td class="blank"></td><td>变式 3</td><td class="blank"></td></tr>
+            </tbody>
+          </table>
+          <p>三变做完，这道题就不会再以「粗心」的名义错第二次。</p>
+        </div>
+
+        <div class="paper">
+          <div class="card-lv"><span class="lv c">C</span><h3>挑战型：给同伴出题</h3></div>
+          <p class="card-fit">适合：已经能自己排序，想用「出题」检验是不是真懂了。</p>
+          <p>任务：为同桌出一道题，必须满足三条：只考一个考点；有一处「看起来对其实不对」的干扰；你能说清他大概会错在哪。写完交换。</p>
+          <table>
+            <thead><tr><th>我的题（题干）</th><th style="width:22%">考点</th><th style="width:24%">预设错因</th></tr></thead>
+            <tbody>
+              <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+              <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+            </tbody>
+          </table>
+          <p>判自己的题好不好，只问一句：同桌错的时候，我能不能立刻说出他错在哪一步。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <div class="dl">
+    <a href="files/P3-第1课-任务卡与量规.docx" download>下载任务卡与量规 .docx <span>A4 三页</span></a>
+  </div>
+</section>
+
+
+<div class="course">
+  <span class="tag">案例 D</span>
+  <h2>AI 素养分级测评</h2>
+  <span class="cm">8–15 岁 · 跨课程 · L2 卷（10–12 岁）· 18 题 / 40 分 / 40 分钟</span>
+</div>
+
+<section id="d1">
+  <div class="sec-hd">
+    <div class="sec-no">01</div>
+    <h2>能力图谱</h2>
+    <div class="cnt">5 条主线 × 3 个层级</div>
+  </div>
+  <p class="sec-note">少儿 AI 课普遍用作品展示代替能力评估。家长问「这半年进步在哪」，能拿出的只有几张照片——作品说明了他做过什么，说明不了他会什么、不会什么。</p>
+
+  <div class="deck one">
+    <figure data-cap="AI 素养能力图谱：5 条主线 × 3 个认知层级 = 15 个可测行为">
+      <span class="ph"><img src="shots/p4_map.png" alt="AI 素养能力图谱"></span>
+      <figcaption>主线按「一个孩子和 AI 打交道时实际会遇到什么」切分，不按技术模块切。右下角标号是卷面上对应的题号：15 格全部有题承载。</figcaption>
+    </figure>
+  </div>
+
+  <div class="paper">
+    <h3 style="margin-top:0">三条硬约束</h3>
+    <table>
+      <thead><tr><th style="width:24%">约束</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td>每格必须有一道题承载</td><td>没有题的理念不进图谱。图谱一旦可以写「理解 AI 的基本原理」这种句子，它就变成了一张海报。</td></tr>
+        <tr><td>每题只挂一条主线、一个层级</td><td>错一道题才能落到某一格上。挂两条线，诊断就变成猜。</td></tr>
+        <tr><td>识记层占比不超过 30%</td><td>AI 课最容易出成「术语名词解释」。L1 一过半，测出来的只是记忆力。</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted)">实际配比：L1 10 分（25%）· L2 12 分（30%）· L3 18 分（45%）。</p>
+  </div>
+
+  <div class="dl">
+    <a href="files/P4-测评框架.docx" download>下载测评框架 .docx <span>能力图谱 · 细目表 · 分级口径 · 错因标签</span></a>
+  </div>
+</section>
+
+<section id="d2">
+  <div class="sec-hd">
+    <div class="sec-no">02</div>
+    <h2>双向细目表</h2>
+    <div class="cnt">18 题 / 40 分</div>
+  </div>
+  <p class="sec-note">12 道情境单选（24 分）、4 道判断加说理（8 分）、2 道任务题（8 分）。「这道题在问什么」是命题时的原始意图，命完题要回头核一遍题干是不是真在问这件事。</p>
+
+  <div class="deck one">
+    <figure data-cap="双向细目表：18 道题的主线、层级、题型、分值与考查意图">
+      <span class="ph"><img src="shots/p4_spec.png" alt="双向细目表"></span>
+      <figcaption>每道题只挂一条主线、一个层级，所以一份卷子的错题分布可以直接读成图谱上的空洞在哪。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="d3">
+  <div class="sec-hd">
+    <div class="sec-no">03</div>
+    <h2>卷面</h2>
+    <div class="cnt">18 题 · 40 分钟 · A4</div>
+  </div>
+  <p class="sec-note">题目全部落在孩子自己的经验里：自己写过的聊天机器人、自己训过的手势模型、自己交过的作业。不考名词，考「遇到这件事你会先做什么」。</p>
+
+  <div class="deck one">
+    <figure data-cap="L2 测评卷卷面：卷头、答题说明与前两道情境题">
+      <span class="ph"><img src="shots/p4_paper.png" alt="L2 测评卷卷面节选"></span>
+      <figcaption>卷面节选（第 1–2 题）。答题说明里有一句「不确定的题也要选一个，然后在题号上画个圈」——这些圈对老师有用，不算错。</figcaption>
+    </figure>
+  </div>
+
+  <div class="paper">
+    <h3 style="margin-top:0">两道题看命题取向</h3>
+    <p><b>第 3 题｜</b>代码一行都没改，昨天在自己手上好好的，今天同桌来试就认错了。四个选项里，只有「模型记住的是昨天那只手的样子」能解释——另外三个（代码坏了、电脑坏了、同桌比错了）都是孩子第一反应会选的。</p>
+    <p><b>第 17 题｜</b>给一个怪毛病：「上午好用，下午第二节课以后老把布认成剪刀」，让学生设计一组对照实验，写清怀疑哪些因素、怎么只改一个、看到什么算这个因素是原因。4 分全看「别人能不能照着做」。</p>
+    <p style="margin-top:10px">这两题的方向是一样的：不给结论，给现场；不问他知不知道，问他先做什么。</p>
+
+    <h3>第 17 题的 4 分怎么给</h3>
+    <table>
+      <thead><tr><th style="width:14%">分档</th><th>17 题：设计一组对照实验</th></tr></thead>
+      <tbody>
+        <tr><td>4 分</td><td>写出 ≥2 个可疑因素；把「只改一个、其他不动」落到具体操作（同一时间、同一背景，只换开灯 / 关灯）；给出可观察的判据。</td></tr>
+        <tr><td>3 分</td><td>有对照意识，但控制变量写得含糊——「其他条件一样」没说是哪几个条件；或判据只有「看效果」。</td></tr>
+        <tr><td>2 分</td><td>只列了因素、没有实验设计；或设计了，但一次改两个以上变量。</td></tr>
+        <tr><td>0–1 分</td><td>写「多试几次」「换个模型」这类非实验方案；或空白。</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><b>同效即满分：</b>因素换成位置或距离、记录方式换成表格或口述，只要上面几件事到位，一样 4 分。评分看的是「别人能不能照着做」，不是标准答案。样例原文（「我怀疑是光线和手离镜头的远近。先只改光线……」）之所以值 4 分，就因为它把「只改一个」落成了动作。</p>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px">写三个变量却没说怎么固定的，落 3 分不给 4 分——这是这份卷子上最常见的丢分方式，也是课上最值得讲的一种。</p>
+  </div>
+
+  <div class="dl">
+    <a href="files/P4-L2测评卷.docx" download>下载 L2 测评卷 .docx <span>A4 · 学生用</span></a>
+  </div>
+</section>
+
+<section id="d4">
+  <div class="sec-hd">
+    <div class="sec-no">04</div>
+    <h2>分级口径</h2>
+    <div class="cnt">不用总分</div>
+  </div>
+  <p class="sec-note">同一份卷子、同一个孩子，两种判法给出两个结论。</p>
+
+  <div class="deck one">
+    <figure data-cap="分级口径：总分制与主线达标制对同一份卷子给出两个结论">
+      <span class="ph"><img src="shots/p4_grade.png" alt="分级口径对比"></span>
+      <figcaption>左边总分制判「良好」；右边主线达标制判「还差一条」。差别不在分数，在于后者必须回答「差的是哪一条」。</figcaption>
+    </figure>
+  </div>
+
+  <div class="paper">
+    <h3 style="margin-top:0">为什么不做总分</h3>
+    <p>AI 素养是五条并行的线，总分会把「某一条特别强」记成整体强。一个孩子生成题全对、辨伪题全错，总分可能及格，但他缺的恰恰是最不能缺的那条：他相信 AI 说的都是对的。</p>
+    <p>改成主线达标制之后，报告必须写出「差哪一条」；写不出来，报告就不合格。这一步把测评从「打分」拉回到「诊断」。</p>
+    <table>
+      <thead><tr><th style="width:30%">判定项</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td>单条主线达 L2</td><td>本线得分率 ≥ 2/3（含恰好 2/3），且本线 L1 题最多错 1 道——允许一处失误，但不允许「概念题错了还算达标」。3 题主线错 1 道为 4/6，恰好达标；错 2 道为 2/6，不达标。</td></tr>
+        <tr><td>整体判 L2</td><td>5 条主线中至少 4 条达 L2，留一条缓冲，但不允许靠一条拉分补另一条空白。</td></tr>
+        <tr><td>不判整体 L3</td><td>L2 卷只判定 L1 / L2，不输出整体 L3。L3 要结合更高层级的任务或补充证据单独判——40 分钟一张卷子撑不起「能迁移」这个结论。</td></tr>
+        <tr><td>不提供</td><td>总分排名、优良中差、百分位。分数只用来定位主线；一旦公布排名，诊断功能就失效了。</td></tr>
+        <tr><td>临界复测</td><td>题量少的主线（如 3 道题 6 分的 M4），结果正好卡在 2/3 上时，用一道同层级的补充任务复测一次再定档，不靠一道选择题下结论。</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:12px">阈值说明：2/3 与 4/5 为本次设计阈值，尚未经过大样本试测；正式使用时需结合试测结果和评分者一致性校准。这份卷子证明的是「能设计判定规则」，还不是「已完成标准化测评」。</p>
+  </div>
+</section>
+
+<section id="d5">
+  <div class="sec-hd">
+    <div class="sec-no">05</div>
+    <h2>报告样例</h2>
+    <div class="cnt">一页 · 家长看的</div>
+  </div>
+  <p class="sec-note">家长会那天拿到的一页：不按总分定级、不排名，只有哪几条线到了哪一层、下节课先补哪条。</p>
+
+  <div class="deck one">
+    <figure data-cap="个人测评报告样例：雷达图、主线等级、错因分布与三条下一步">
+      <span class="ph"><img src="shots/p4_report.png" alt="个人测评报告样例"></span>
+      <figcaption>样例数据，非真实学员。三条下一步按「影响主线数 ÷ 补它的成本」排序，每条都要能被直接排进课表。</figcaption>
+    </figure>
+  </div>
+
+  <div class="paper">
+    <h3 style="margin-top:0">六类错因，每类配一个动作</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">报告样例里只出现了 E1 / E3 / E5 三类——这个孩子这份卷子只触发这三种；E2、E4、E6 没出现，不是标签没用到。</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:8px">每道错题只勾一个错因，不许多选。要求评卷人当场只做一个判断，是这套标签能用的前提——允许打多个勾，最后一定变成「以上都是」。</p>
+    <table>
+      <thead><tr><th style="width:20%">标签</th><th style="width:32%">典型表现</th><th>干预动作</th></tr></thead>
+      <tbody>
+        <tr><td>E1 概念混淆</td><td>「代码没改它怎么就不认识了」</td><td>用同一组数据让他手写规则，再跑模型，对比两次结果为什么不同。</td></tr>
+        <tr><td>E2 以偏概全</td><td>「我试了三次都对」</td><td>要求结论写成「在＿＿条件下成立」，把条件写全。</td></tr>
+        <tr><td>E3 结果即正确</td><td>「代码能运行就是对的」</td><td>给一段能跑出错误结果的代码，让他自己找。</td></tr>
+        <tr><td>E4 不问来源</td><td>「网上找的照片直接用」</td><td>用数据前先写三行：来源 / 数量 / 覆盖了哪些情况。</td></tr>
+        <tr><td>E5 边界缺失</td><td>「AI 说的应该没错」</td><td>让模型当场失效一次，把现场记下来——就是案例 B 第 1 课时在做的事。</td></tr>
+        <tr><td>E6 责任外推</td><td>「图是 AI 画的」</td><td>产出物加署名栏：我做了什么、工具做了什么，两栏都要写。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="dl">
+    <a href="files/P4-评分量规与报告模板.docx" download>下载评分量规与报告模板 .docx <span>答案 · 量规 · 错因 · 报告</span></a>
+  </div>
+</section>
+
+  <div class="course">
+    <span class="tag">附</span>
+    <h2>三份底稿</h2>
+    <span class="cm">教学 Prompt · 批改误判 · 课堂卡点 · 贯穿前三门课</span>
+  </div>
+
+  <div class="dl">
+    <a href="files/P5-教学底稿-Prompt-批改误判-卡点.docx" download>下载教学底稿 .docx <span>5 条 Prompt · 2 条误判 · 7 条卡点</span></a>
+  </div>
+
+  <section id="e1">
+    <div class="sec-hd">
+      <div class="sec-no">01</div>
+      <h2>教学 Prompt</h2>
+      <div class="cnt">5 条 · 每条都写死「不许做什么」</div>
+    </div>
+    <p class="sec-note">从教案的「关键话术」改的。课堂上一句话能问住学生，写进 prompt 就得把禁止项写死，否则默认行为是把答案给全、给细。</p>
+
+    <div class="pm">
+      <div class="it">
+        <div class="no">P01 · 用在 A 课 · 归因追问</div>
+        <h3>学生说「它答错了」，先让他说清是哪一种错</h3>
+        <p class="sc">场景：8–10 岁，学生举着手说「老师它又笨了」，想直接把代码改成另一版。</p>
+        <pre>你是这间机房的助教，不是答题机。
+
+学生说「它答错了」时，只做三件事：
+1. 请他原样打出刚才输入的整句话，包括标点。
+2. 问他：这句话，机器人的规则单子上有长得一样的一行吗？
+3. 让他从「没覆盖 / 撞车 / 语序变了」里挑一个。
+
+不允许：解释关键词匹配的原理、给出改好的代码、替他判断属于哪一类。
+只有他连续两次挑不出来，才允许给一个同类例句——仍然不给答案。</pre>
+        <p class="why"><b>为什么这么写：</b>8–10 岁的学生一拿到改法就停止思考，所以「不给答案」必须写成禁止项，只写「请引导式回答」没用。要求他复述原句，是因为多数「它答错了」其实是记错了自己输的句子——先对齐输入，才有归因可谈。</p>
+      </div>
+
+      <div class="it">
+        <div class="no">P02 · 用在 B 课 · 单变量追问</div>
+        <h3>学生报出一个准确率，先核对「只改了什么」</h3>
+        <p class="why"><b>为什么这么写：</b>「一次只改一个」是这节课的硬规矩，靠巡视时喊一句拦不住，写进 prompt 才会每次都拦。术语留到第 4–6 课——先有现象再有名字，反过来学生只会背词。</p>
+        <details class="fold">
+          <summary><span class="fold-hd">▸ 展开这条 Prompt 正文</span></summary>
+          <div class="fold-body">
+            <p class="sc">场景：11–13 岁，学生跑过来说「换了背景，准确率掉到 20%」，其实同时挪了电脑位置。</p>
+            <pre>学生报出一个准确率数字时，先不解释，只核对三件事：
+上一次是多少？这一次你只改了什么？另外三项和上次完全一样吗？
+
+如果他说不清「只改了什么」，让他退回上一次测试重做，不要继续往下测。
+三项都核对完，才允许问一句：你觉得它把什么当成线索了？
+
+不允许出现：过拟合、泛化、数据增强、域偏移。
+不允许直接给「因为背景变了」这类结论。</pre>
+          </div>
+        </details>
+      </div>
+
+      <div class="it">
+        <div class="no">P03 · 用在 A / B 课 · 术语换挡</div>
+        <h3>把「遍历」换成「一条一条看过去」，一次只换一个</h3>
+        <p class="why"><b>为什么这么写：</b>重点不是「讲得更清楚」，而是「换成他已经有的词」。一次只换一个，他才能记住两个词之间的对应；一口气换五个，等于又听了一遍外语。这条在 A 课（8–10 岁）和 B 课（11–13 岁）都用得上，只是换的词不同。</p>
+        <details class="fold">
+          <summary><span class="fold-hd">▸ 展开这条 Prompt 正文</span></summary>
+          <div class="fold-body">
+            <p class="sc">场景：学生在记录单上写下「遍历每个关键词」，他自己也说不清这两个字什么意思。</p>
+            <pre>把学生原话里的抽象动词换成身体动作，一次只换一个词：
+遍历 → 一条一条看过去
+统计 → 数一数有几个
+匹配 → 对得上
+判断 → 看一眼是不是
+循环 → 再来一遍
+
+换完把两句话并排给他，问：哪一句你能念给同桌听？
+不允许一次换三个以上的词，不允许顺手加新概念。</pre>
+          </div>
+        </details>
+      </div>
+
+      <div class="it">
+        <div class="no">P04 · 用在 C 课 · 讲评取舍</div>
+        <h3>学生问「这题为什么错」，先反问两个数字</h3>
+        <p class="why"><b>为什么这么写：</b>冲刺期真正稀缺的是时间，不是知识。学生默认按试卷顺序复习，是因为从来没人让他算过「性价比」。先把分值摆出来，取舍才有依据；否则教师讲的每一题都对，加起来却不划算。</p>
+        <details class="fold">
+          <summary><span class="fold-hd">▸ 展开这条 Prompt 正文</span></summary>
+          <div class="fold-body">
+            <p class="sc">场景：13–15 岁，考前一周，学生拿着冲刺卷从第一题开始问。</p>
+            <pre>学生问某道题为什么错，先反问两个数字，不讲题：
+这题值几分？你现在总分多少、离目标还差多少？
+
+答出这两个数字，才讲错因；并且只讲他卡住的那一步，不把整题重讲一遍。
+如果他说「我就想弄懂这题」，追问：弄懂它，能补回几分、要花几分钟？
+
+不允许按试卷顺序讲题，不允许一次讲完整道题。</pre>
+          </div>
+        </details>
+      </div>
+
+      <div class="it">
+        <div class="no">P05 · 用在 D 测评 · 错因归格</div>
+        <h3>不给总分评价，只指出哪一格是空的</h3>
+        <p class="why"><b>为什么这么写：</b>总分制会把「L1 全对、L3 全错」判成良好，而这恰恰是最该被指出来的空洞。把口径写进 prompt，比在量规里写一段话更难绕过去：明确的禁止项能减少模型直接给答案的情况，但仍需人工抽检，不能替代审核。</p>
+        <details class="fold">
+          <summary><span class="fold-hd">▸ 展开这条 Prompt 正文</span></summary>
+          <div class="fold-body">
+            <p class="sc">场景：家长拿着 L2 卷问「孩子考得怎么样」，这份卷子总分 40，他考了 28。</p>
+            <pre>你只按能力图谱回答，不给总分评价。
+
+读一份卷子时：
+1. 逐题把错题挂到「5 条主线 × 3 个层级」的格子上；
+2. 指出哪一格是空的、哪一格是满的；
+3. 最后只说一句：下一步练哪一格。
+
+不允许出现「良好 / 中等 / 需加强」这类档位；
+不允许把两道错题合成一句结论。</pre>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="e2">
+    <div class="sec-hd">
+      <div class="sec-no">02</div>
+      <h2>批改误判</h2>
+      <div class="cnt">2 条 · 已修复复测 6/6</div>
+    </div>
+    <p class="sec-note">跑 <b>python p2_gesture.py --selftest</b> 得到的：v1 的 6 组用例对上 3 组；两条错例写成下面的 Case，第三条（拇指被挡）记在卡点表里。换一个人、退后一米、拇指被手掌挡住，同一段代码错成三种样子。</p>
+
+    <div class="bcl">
+      <div class="h"><b>Case 01 · 换一个人，「剪刀」被判成「不认识」</b><span class="ok">已修复 · 6/6</span></div>
+      <dl>
+        <dt>复现</dt><dd>同一支脚本第 4 组「换一个人 · 剪刀」。同一台电脑、同一间教室，换成同桌的手。</dd>
+        <dt>现象</dt><dd>数出伸直 3 根 → 落在 0 / 2 / 5 三档之外 → 输出「不认识」。期望是剪刀。</dd>
+        <dt>根因</dt><dd>两件事叠在一起。一是判据写死「恰好 2 根伸直」，孩子比剪刀时无名指常跟着翘起来，3 根就落进「不认识」；二是伸直的阈值取的是归一化坐标里的一个固定绝对差（0.02），换人后手指长度比例一变就失效。</dd>
+        <dt>改法</dt><dd>阈值改成掌宽的比例；掌宽也从「手腕 → 中指根」改成「食指根 5 → 小指根 17」——前一种量的是掌长，手腕一压就变。剪刀不再要求「恰好 2 根」，只看食指和中指有没有都伸直（<code>n &lt;= 3</code>）。</dd>
+        <dt>状态</dt><dd>已修复，复测 6/6。同一批用例、同一份数据，只动了 <code>palm_scale</code> / <code>is_extended</code> / <code>classify</code> 三个函数。</dd>
+      </dl>
+    </div>
+
+    <div class="bcl">
+      <div class="h"><b>Case 02 · 离镜头太远，「剪刀」被判成「石头」</b><span class="ok">已修复 · 6/6</span></div>
+      <dl>
+        <dt>复现</dt><dd>同一支脚本第 5 组「离镜头太远 · 剪刀」。同一只手，后退约一米。</dd>
+        <dt>现象</dt><dd>数出伸直 0 根 → 全判弯 → 输出「石头」。比 Case 01 更糟：它给了一个看起来正常的错误答案，不报错。</dd>
+        <dt>根因</dt><dd>同一个固定绝对差。手变小后关键点整体收缩，指尖与指节的 y 差掉到 0.02 以下，四根手指同时判弯。</dd>
+        <dt>改法</dt><dd>与 Case 01 同一次改动：阈值跟着掌宽缩放。另在摄像头模式加一道兜底——掌宽不足画面 6% 时只显示「靠近一点」，不硬给答案。</dd>
+        <dt>状态</dt><dd>已修复，复测 6/6。<code>--camera</code> 那道路径自检覆盖不到，标为已改未验。</dd>
+      </dl>
+    </div>
+
+    <div class="paper">
+      <h3 style="margin-top:0">两条合起来看</h3>
+      <p>两条错例有一个共同根因：<b>把归一化坐标里的一个固定绝对差当成阈值，没有随手的大小缩放。</b>Case 01 还叠加了「必须恰好 2 根」这个类别定义过窄——前者改量纲，后者改判据，两次都动在口径上，没换数据。</p>
+      <p>这次修的是规则脚本的几何判据，不该靠加样本或换更大的模型去掩盖阈值问题：坐标是归一化的，手一远就整体收缩，样本再多也还是同一个几何关系。反过来说，如果真用了学习模型，补不同人、不同距离、不同背景的样本仍然是必要的改进——但那解决的是另一类问题。</p>
+      <p>改完重跑：6 组全对。但 v1 的输出留着，没有删——课上要给学生看的正是它，改好之后的版本学生看了没有意义。第 6 组「拇指被挡 · 布」是本地脚本自测时撞出来的，不是照结论编的用例，所以补进回归，让它不再回来。</p>
+    </div>
+  </section>
+
+  <section id="e3">
+    <div class="sec-hd">
+      <div class="sec-no">03</div>
+      <h2>课堂卡点</h2>
+      <div class="cnt">7 条 · 5 条预判 / 2 条代码自测</div>
+    </div>
+    <p class="sec-note">「出处」一栏写着来源：<b>预判</b>是写教案时按认知分析推的，没上过课；<b>代码自测</b>是本地脚本跑出来的，不是课堂记录。</p>
+
+    <div class="paper">
+      <table>
+        <thead><tr><th style="width:17%">卡点</th><th style="width:33%">学生会怎样</th><th style="width:36%">一句话应对</th><th style="width:14%">出处</th></tr></thead>
+        <tbody>
+          <tr><td>同义不同形</td><td>用「你好吗」测，机器人回「你好」，他认定成功了</td><td>当场做一次三连击：你好吗 / 你好呀 / 你今天好吗，让他在三次不同回答里自己看出差别</td><td>A 课 · 预判</td></tr>
+          <tr><td>归因笼统</td><td>记录单上只写「它笨」「它坏了」，不再往下想</td><td>发失败类型卡，要求一句话对一张卡；对不上，就说明原因还没找到</td><td>A 课 · 预判</td></tr>
+          <tr><td>情绪化输入</td><td>反复输入不文明用语，以让机器人「说不出话」为乐</td><td>课前把这类输入转成一个问题：它为什么听不懂？把玩变成观察</td><td>A 课 · 预判</td></tr>
+          <tr><td>用采集姿势复测</td><td>拿拍摄时的手势和位置去测，得到接近满分，认为模型没问题</td><td>第 2 次测试必须换人。这条是硬规定，不许自己测自己</td><td>B 课 · 预判</td></tr>
+          <tr><td>一次改两个变量</td><td>换人的同时挪了位置，或换背景时顺手换了距离，数据无法归因</td><td>发变量卡，一次只许翻一张；记录单加一栏「这次只改了：___」，填不出这一项就不许测；同时改了两个变量，数据作废</td><td>B 课 · 预判</td></tr>
+          <tr><td>手离镜头太远</td><td>准确率掉到 0，五根全判弯，看起来像代码坏了</td><td>先看手在画面里占多大。太小就提示靠近，不要急着改模型</td><td>B 课 · <b>代码自测</b></td></tr>
+          <tr><td>布被判「不认识」</td><td>五根都伸开了，只有拇指没被判直——正对镜头时拇指关键点常被手掌挡住，数出 4 根，落进「不认识」</td><td>课堂口径定成「四根非拇指手指全伸也算布」，已写进自检第 6 组；学生不用为了通过去拧手腕</td><td>B 课 · <b>代码自测</b></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px;font-size:12.5px;color:var(--muted)">A 课那 3 条取自教案第六节的 4 条；B 课 2 条预判取自教案的 5 条，另 2 条是本地脚本自测出来的。全部未经试讲，试讲后按实际记录修订。</p>
+    </div>
+  </section>
+
+<div class="course">
+  <span class="tag">附</span>
+  <h2>AI 辅助教研流程</h2>
+  <span class="cm">大纲 → 初稿 → 校验 → 难度 → 入库 · 一轮 10 道</span>
+</div>
+
+<section id="f1">
+  <div class="sec-hd">
+    <div class="sec-no">01</div>
+    <h2>五步，一轮 10 道</h2>
+    <div class="cnt">采用 6 道 · 退回 4 道</div>
+  </div>
+  <p class="sec-note">前面几节证明我会设计 AI 课，这一节是我做教研的日常：把能交给模型的部分交出去，剩下的写成人能核对、也只能由人负责的规矩。骨架来自题库制作的 SOP（分层 → 命题 → 审题 → 入库），每一步都补了「人工必须做的一件事」。</p>
+
+  <div class="paper">
+    <table>
+      <thead><tr><th style="width:16%">步骤</th><th style="width:12%">谁做</th><th style="width:32%">交付物</th><th>人工必须做的一件事</th></tr></thead>
+      <tbody>
+        <tr><td>1 拆大纲</td><td>我</td><td>考点表：考点 × 层级 × 可测行为</td><td>每个考点写成一句能被一道题测出来的话，写不成的不进表</td></tr>
+        <tr><td>2 出初稿</td><td>模型</td><td>题干、四个选项、答案、解析、预估层级</td><td>逐题核对题干是否真在测这个行为，再独立重算一遍答案、核对解析；对不上就退回，不因解析写得顺而采用</td></tr>
+        <tr><td>3 校验</td><td>我</td><td>采用 / 退回，退回必写原因</td><td>说不出退回理由的题，一律退回——留着比改更贵</td></tr>
+        <tr><td>4 判难度</td><td>我（模型给初判）</td><td>每题一个难度档 + 依据</td><td>没有试测数据时只标「预估难度，待试测校准」，不写成定论；有数据再用同一批孩子的正确率校准，不信模型自报的难度</td></tr>
+        <tr><td>5 入库打标</td><td>我</td><td>考点 / 层级 / 难度 / 错因 四类标签</td><td>一题只挂一个考点；挂不上，说明这题该拆</td></tr>
+      </tbody>
+    </table>
+
+    <h3>这一轮 10 道，退回了 4 道</h3>
+    <table>
+      <thead><tr><th style="width:16%">退回原因</th><th style="width:10%">题数</th><th>具体是哪一种</th></tr></thead>
+      <tbody>
+        <tr><td>超纲</td><td>1</td><td>考到了五级考纲之外的语法糖——孩子没学过，答对答错都不说明能力</td></tr>
+        <tr><td>歧义</td><td>1</td><td>两个选项都成立，只是措辞不同；这种题在考场上会被投诉</td></tr>
+        <tr><td>答案不唯一</td><td>1</td><td>开放性问题被套进单选——要么改成任务题，要么删</td></tr>
+        <tr><td>认知不匹配</td><td>1</td><td>问的是教师视角（「怎么设计一节课」），不是 10–12 岁孩子的视角</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px">采用的那 6 道，也不是原样入库：解析里凡是出现「关键词匹配」「模式识别」这类术语的，全部换回孩子已有的说法（「它只见过这一句」）。改的是措辞，不是知识点——这条规矩在 A 课的 P03 里写过一遍。</p>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:10px">口径：这一轮是流程演示，10 道为本轮草稿，没有进真实题库；采用率不做产能承诺。流程不携带原公司的题目、内部 SOP 原文与学生数据，这里是照自己的做法重做的一遍演示。</p>
+  </div>
+</section>
+
+
+  <footer>
+    <div class="f-row">
+      <div>
+        <p class="sig">冯 媛</p>
+        <p>18109488168　·　3136255846@qq.com</p>
+      </div>
+      <div>
+        <p>本文档 2026.11 版：主线完成于 2026 年 7–10 月，11 月做了一轮修订与复测。</p>
+        <p>2026.11 修订三条：<b>统一数字口径</b>（B 课 98% 标为示范值并写明工具与记录口径、采集训练 12 分钟 + 按卡对照 14 分钟；C 课 60 分改 50 分、放弃改取舍；A 课分组改 7+7+1）；<b>补评分细则</b>（D 第 17 题公开四档、任务题「同效即满分」；C 量规改按任务卡判定）；<b>完成 v2 复测</b>（<code>p2_gesture.py</code> 自检 6/6，自测撞出来的「拇指被挡」已进用例）。</p>
+        <p>课件骨架参考树莓派基金会 Code Club 公开项目，教案、课件、任务卡、量规均为自己重写。</p>
+        <p>教案为设计稿，未经课堂试讲，卡点一节为预判；测评卷难度与量规分档为命题时的判断。</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<div class="lb" id="lb">
+  <img id="lb-img" src="" alt="">
+  <div class="cap" id="lb-cap"></div>
+</div>
+
+<script>
+  (function(){
+    /* 托管平台要求静态资源带 sharecode 才放行，这里把当前页的 sharecode 补到图片与下载链接上。
+       后面再跟一个版本号：换图、换附件之后改这个数，浏览器就不会继续用旧缓存里的那张图。 */
+    var V = '20261128d';
+    var sc = new URLSearchParams(location.search).get('sharecode');
+    var q = '?v=' + V + (sc ? '&sharecode=' + encodeURIComponent(sc) : '');
+    document.querySelectorAll('img[src^="shots/"]').forEach(function(im){
+      im.setAttribute('src', im.getAttribute('src') + q);
+    });
+    document.querySelectorAll('a[href^="files/"]').forEach(function(a){
+      a.setAttribute('href', a.getAttribute('href') + q);
+    });
+    var lb = document.getElementById('lb');
+    var img = document.getElementById('lb-img');
+    var cap = document.getElementById('lb-cap');
+    document.querySelectorAll('.deck figure').forEach(function(f){
+      f.addEventListener('click', function(){
+        var src = f.querySelector('img').getAttribute('src');
+        img.setAttribute('src', src);
+        img.setAttribute('alt', f.getAttribute('data-cap') || '');
+        cap.textContent = f.getAttribute('data-cap') || '';
+        lb.classList.add('on');
+      });
+    });
+    function close(){ lb.classList.remove('on'); img.setAttribute('src',''); }
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>
