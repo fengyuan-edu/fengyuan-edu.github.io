@@ -1,6 +1,6 @@
 # AI 与编程课程设计作品集
 
-冯媛 · 成都东软学院 计算机科学与技术 2027 届
+冯媛 · 计算机科学与技术 2027 届
 
 线上版：**https://fengyuan-edu.github.io/**
 
@@ -16,7 +16,7 @@
 | --- | --- |
 | `index.html` | 站点首页，单页，样式与脚本全内联，无外部依赖 |
 | `shots/` | 课件、教案、工具运行的截图 |
-| `files/` | 可直接下载的原始文件：`.pptx` `.docx` `.sb3` `.py`，以及整站 PDF |
+| `files/` | 可直接下载的原始文件（.pptx / .docx / .sb3 / .py），以及整站 PDF |
 | `demo/gesture.html` | 手势识别互动演示（MediaPipe Hands，需要摄像头） |
 
 ## 本地打开

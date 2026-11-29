@@ -1937,7 +1937,7 @@ v2：6/6</pre>
   (function(){
     /* 托管平台要求静态资源带 sharecode 才放行，这里把当前页的 sharecode 补到图片与下载链接上。
        后面再跟一个版本号：换图、换附件之后改这个数，浏览器就不会继续用旧缓存里的那张图。 */
-    var V = '20261129a';
+    var V = '20261129b';
     var sc = new URLSearchParams(location.search).get('sharecode');
     var q = '?v=' + V + (sc ? '&sharecode=' + encodeURIComponent(sc) : '');
     document.querySelectorAll('img[src^="shots/"]').forEach(function(im){
